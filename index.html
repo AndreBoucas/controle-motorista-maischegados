@@ -115,9 +115,9 @@ nav button.on{background:rgba(0,168,143,.17);color:var(--hd)}
 nav button.on b{font-weight:800}
 .mtit{margin:0 14px 10px;padding:10px 14px;border-left:4px solid var(--hd);background:var(--card);border-radius:10px;font-size:16px;font-weight:800}
 #fab{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));right:16px;width:58px;height:58px;border-radius:50%;background:var(--hd);color:#fff;border:4px solid var(--bg);font-size:30px;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:5}
-#ov,#ov2,#ov3,#ov4,#ov5,#ov6,#ov7,#ov8,#ov9,#ov10,#ov11,#ov12,#ov13,#ov14,#ov15,#ov17,#ov18,#ov20{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;align-items:flex-end;justify-content:center}
-#ov.on,#ov2.on,#ov3.on,#ov4.on,#ov5.on,#ov6.on,#ov7.on,#ov8.on,#ov9.on,#ov10.on,#ov11.on,#ov12.on,#ov13.on,#ov14.on,#ov15.on,#ov17.on,#ov18.on,#ov20.on{display:flex}
-#sh,#sh2,#sh3,#sh4,#sh5,#sh6,#sh7,#sh8,#sh9,#sh10,#sh11,#sh12,#sh13,#sh14,#sh15,#sh17,#sh18,#sh20{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto}
+#ov,#ov2,#ov3,#ov4,#ov5,#ov6,#ov7,#ov8,#ov9,#ov10,#ov11,#ov12,#ov13,#ov14,#ov15,#ov17,#ov18,#ov20,#ov21{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;align-items:flex-end;justify-content:center}
+#ov.on,#ov2.on,#ov3.on,#ov4.on,#ov5.on,#ov6.on,#ov7.on,#ov8.on,#ov9.on,#ov10.on,#ov11.on,#ov12.on,#ov13.on,#ov14.on,#ov15.on,#ov17.on,#ov18.on,#ov20.on,#ov21.on{display:flex}
+#sh,#sh2,#sh3,#sh4,#sh5,#sh6,#sh7,#sh8,#sh9,#sh10,#sh11,#sh12,#sh13,#sh14,#sh15,#sh17,#sh18,#sh20,#sh21{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tabs button{padding:11px;border:0;border-radius:10px;background:var(--in);color:var(--mut);font-weight:700;font-size:15px}
 .tabs button.on.r{background:var(--ok);color:#fff}.tabs button.on.d{background:var(--bad);color:#fff}
@@ -129,7 +129,7 @@ nav button.on b{font-weight:800}
 .f label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
 .f input{width:100%;padding:12px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--in);color:var(--tx)}
 #sv,#ssv{width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:var(--hd);color:#fff;font-size:16px;font-weight:700}
-#cx,#scx,#zcx,#d4cx,#ic5cx,#d6cx,#s7cx,#s8cx,#s9cx,#lkscx,#cwcx,#trcx,#cpcx,#ckcx,#agcx,#lfcx{width:100%;margin-top:6px;padding:12px;border:0;background:none;color:var(--mut);font-size:15px}
+#cx,#scx,#zcx,#d4cx,#ic5cx,#d6cx,#s7cx,#s8cx,#s9cx,#lkscx,#cwcx,#trcx,#cpcx,#ckcx,#agcx,#lfcx,#apdx{width:100%;margin-top:6px;padding:12px;border:0;background:none;color:var(--mut);font-size:15px}
 .mtitw{position:relative}.mtitw .mtit{padding-right:48px}
 #ajbt{position:absolute;right:20px;top:4px;width:36px;height:36px;border:0;border-radius:50%;background:var(--in);font-size:17px;line-height:36px;padding:0}
 #ajd{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -572,7 +572,7 @@ try{new MutationObserver(function(){
   <div class="st"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 01/12/2026 · v100</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 01/12/2026 · v101</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -902,6 +902,18 @@ try{new MutationObserver(function(){
   <div id="cpi" style="font-size:13px;color:var(--mut);margin-top:6px;line-height:1.5"></div>
   <div id="cpl" style="margin-top:12px"></div>
   <button id="cpcx">Cancelar</button>
+</div></div>
+<div id="ov21"><div id="sh21">
+  <b id="apdt" style="font-size:17px"></b>
+  <div id="apdi" style="font-size:13px;color:var(--mut);margin-top:6px;line-height:1.5"></div>
+  <label style="display:block;font-size:12px;color:var(--mut);margin:12px 0 4px">Quando você pagou?</label>
+  <div class="chips" id="apdc" style="justify-content:flex-start"></div>
+  <input id="apdd" type="date" style="margin-top:8px">
+  <div id="apde" style="font-size:12px;color:var(--bad);margin-top:6px;min-height:1em"></div>
+  <button class="pb" id="apdok">Continuar</button>
+  <button id="apdun" style="display:none;width:100%;margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--in);color:var(--tx);font-size:15px;font-weight:700">↩️ Desfazer pagamento</button>
+  <button id="apdab" style="display:none;width:100%;margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--in);color:var(--tx);font-size:15px">🚗 Abrir o aluguel</button>
+  <button id="apdx">Cancelar</button>
 </div></div>
 <div id="ov15"><div id="sh15">
   <b style="font-size:17px">⚠️ Saldo insuficiente</b>
@@ -2885,7 +2897,7 @@ $("lista").onclick=function(ev){
   var tr0=el.getAttribute("data-tr");if(tr0){trAbre(tr0);return}
   var rc0=el.getAttribute("data-rc");if(rc0){var ri=agRecItem(rc0);if(ri)agAbre(ri);return}
   var sg=el.getAttribute("data-sg");
-  if(sg){if(sg==="caixa"){aba(8);gcSet("R");cxTab("C")}else if(sg==="alug"){aba(8);gcSet("M");try{$("alcard").scrollIntoView({block:"start"})}catch(x){}}else if(sg==="mensal"){aba(8);gcSet("M")}else if(sg==="manut"){aba(4);var rr=servs.filter(function(x){return String(x.id)===el.getAttribute("data-sid")})[0];if(rr)abrirS(rr)}else aba(7);return}
+  if(sg){if(sg==="caixa"){aba(8);gcSet("R");cxTab("C")}else if(sg==="alug"&&el.getAttribute("data-sid")&&alug.pg[el.getAttribute("data-sid")]){apdAbre("ed",el.getAttribute("data-sid"))}else if(sg==="alug"){aba(8);gcSet("M");try{$("alcard").scrollIntoView({block:"start"})}catch(x){}}else if(sg==="mensal"){aba(8);gcSet("M")}else if(sg==="manut"){aba(4);var rr=servs.filter(function(x){return String(x.id)===el.getAttribute("data-sid")})[0];if(rr)abrirS(rr)}else aba(7);return}
   var id=el.getAttribute("data-id");
   var e=dados.filter(function(x){return String(x.id)===id})[0];
   if(e)abrir(e);
@@ -3930,7 +3942,7 @@ function alAuto(){
 }
 function alPagas(){
   var o=[];if(!alug.on&&!Object.keys(alug.pg||{}).length)return o;
-  Object.keys(alug.pg||{}).forEach(function(k){var x=alug.pg[k];if(x&&x.v>0)o.push({d:x.d,v:x.v,n:"Aluguel do veículo",o:"alug",ic:"🚗",due:k,w:cwN(x.w)})});
+  Object.keys(alug.pg||{}).forEach(function(k){var x=alug.pg[k];if(x&&x.v>0)o.push({d:x.d,v:x.v,n:"Aluguel do veículo",o:"alug",ic:"🚗",due:k,sid:k,w:cwN(x.w)})});
   return o;
 }
 function alAlertas(){
@@ -4145,10 +4157,7 @@ function renderAP(){
 }
 /* v100 · aluguel atrasado: pagar direto pelo aviso, Resumo, Agenda e Início (a lista do aluguel não muda) */
 function apPagar(o,d0){
-  if(o==="alug"&&d0&&d0<hoje()&&alug.on&&!alug.pg[d0]){
-    cwPick(alug.aw||"C","Aluguel do veículo ("+fmtBR(d0).slice(0,5)+")",alug.valor,function(w){delete alug.nao[d0];alug.pg[d0]={d:hoje(),v:alug.valor,w:w};saveCats();render();toast("✅ Aluguel de "+fmtBR(d0).slice(0,5)+" pago hoje ("+brl(alug.valor)+") pela carteira "+cwNome(w)+".")});
-    return;
-  }
+  if(o==="alug"&&d0&&d0<hoje()&&alug.on&&!alug.pg[d0]){apdAbre("pg",d0);return}
   apVai(o);
 }
 function apVai(o){
@@ -4969,6 +4978,43 @@ $("cxlist").onclick=function(e){
   if(g("data-cxp"))cxPagar(g("data-cxp"),"hj");else if(g("data-cxa"))cxPagar(g("data-cxa"),"at");else if(g("data-cxd"))cxDesfaz(g("data-cxd"));
   else if(g("data-cxv"))cxReceber(g("data-cxv"));else if(g("data-cxr"))cxDesRec(g("data-cxr"));else if(g("data-cxe"))cxEditar(g("data-cxe"));else if(g("data-cxx"))cxExcluir(g("data-cxx"));
   else if(g("data-cxo")){var c=caixas.filter(function(x){return x.id===+g("data-cxo")})[0];if(c){c.rd=hoje();saveCats();renderCx()}}
+};
+
+/* v101 · data do pagamento do aluguel: escolher ao pagar atrasado e corrigir depois */
+var apd={m:"",k:"",d:"",arm:false};
+function apdChips(){
+  var h=hoje(),op=[["h",h,"Hoje ("+fmtBR(h).slice(0,5)+")"]];
+  if(apd.k<h)op.push(["v",apd.k,"No vencimento ("+fmtBR(apd.k).slice(0,5)+")"]);
+  op.push(["o","","Outra data"]);
+  var sel=apd.d===h?"h":apd.d===apd.k?"v":"o";
+  $("apdc").innerHTML=op.map(function(x){return '<button type="button" class="chip'+(x[0]===sel?' on':'')+'" data-apq="'+x[0]+'">'+x[2]+'</button>'}).join("");
+  $("apdd").style.display=sel==="o"?"block":"none";if(sel==="o")$("apdd").value=apd.d;
+}
+function apdAbre(m,k){
+  apd={m:m,k:k,d:m==="ed"?(alug.pg[k]&&alug.pg[k].d)||hoje():hoje(),arm:false};
+  var x=alug.pg[k];
+  $("apdt").textContent="🚗 Aluguel de "+fmtBR(k).slice(0,5)+" · "+brl(m==="ed"&&x?x.v:alug.valor);
+  $("apdi").textContent=m==="ed"&&x?("Pago em "+fmtBR(x.d)+" pela carteira "+cwNome(cwN(x.w))+". Mude a data se pagou em outro dia: o valor sai do saldo do mês dessa data."):"Escolha o dia em que você pagou. Depois, escolha a carteira.";
+  $("apdok").textContent=m==="ed"?"Salvar data":"Continuar";
+  $("apdun").style.display=m==="ed"?"block":"none";$("apdun").textContent="↩️ Desfazer pagamento";
+  $("apdab").style.display=m==="ed"?"block":"none";$("apde").textContent="";
+  $("apdd").max=hoje();apdChips();$("ov21").className="on";
+}
+$("apdc").onclick=function(e){var b=e.target.closest("[data-apq]");if(!b)return;var q=b.getAttribute("data-apq");apd.d=q==="h"?hoje():q==="v"?apd.k:(apd.d===hoje()||apd.d===apd.k?"":apd.d);$("apde").textContent="";if(q==="o"){$("apdc").querySelectorAll(".chip").forEach(function(c){c.className="chip"+(c===b?" on":"")});$("apdd").style.display="block";$("apdd").value=apd.d;try{$("apdd").focus()}catch(x){}}else apdChips()};
+$("apdd").onchange=$("apdd").oninput=function(){apd.d=this.value;$("apde").textContent=""};
+$("apdx").onclick=function(){$("ov21").className=""};
+$("apdab").onclick=function(){$("ov21").className="";aba(8);gcSet("M");try{$("alcard").scrollIntoView({block:"start"})}catch(x){}};
+$("apdun").onclick=function(){
+  if(!apd.arm){apd.arm=true;this.textContent="Toque de novo para desfazer";return}
+  var k=apd.k,era=alug.pg[k]&&alug.pg[k].a;delete alug.pg[k];if(alug.auto)alug.nao[k]=1;$("ov21").className="";saveCats();render();toast(era?"Desconto desfeito.":"Pagamento desfeito.");
+};
+$("apdok").onclick=function(){
+  var d=apd.d,h=hoje(),k=apd.k;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d||"")){$("apde").textContent="Escolha a data do pagamento.";return}
+  if(d>h){$("apde").textContent="A data não pode ser depois de hoje.";return}
+  if(apd.m==="ed"){if(alug.pg[k]){alug.pg[k].d=d;delete alug.pg[k].a}$("ov21").className="";saveCats();render();toast("✅ Aluguel de "+fmtBR(k).slice(0,5)+": data do pagamento mudou para "+fmtBR(d)+".");return}
+  $("ov21").className="";
+  cwPick(alug.aw||"C","Aluguel do veículo ("+fmtBR(k).slice(0,5)+")",alug.valor,function(w){delete alug.nao[k];alug.pg[k]={d:d,v:alug.valor,w:w};saveCats();render();toast("✅ Aluguel de "+fmtBR(k).slice(0,5)+" pago em "+fmtBR(d).slice(0,5)+" ("+brl(alug.valor)+") pela carteira "+cwNome(w)+".")});
 };
 /* ===== Campos de dinheiro no formato da moeda (digita só números: 5000 → 50,00) ===== */
 var MOEDA_IDS=["valor","sval","d6v","s7v","s8v","cdp","vtot","mmes","mdia","alv","alkx","alcau","trv","agv","lfv","d6cvr","vcvr","cxv","cxrv"];

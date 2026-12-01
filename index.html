@@ -572,7 +572,7 @@ try{new MutationObserver(function(){
   <div class="st"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 25/11/2026 · v99</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 01/12/2026 · v100</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -4124,7 +4124,7 @@ function saldoMesAtual(){
 function apLinha(x){
   var h=hoje(),dd=x.d?Math.round((dIso(x.d)-dIso(h))/86400000):null;
   var q=x.atr?'<b style="color:var(--bad)">atrasado</b>':dd===0?'<b>hoje</b>':dd===1?'amanhã':x.d?fmtBR(x.d).slice(0,5):'neste mês';
-  return '<div class="ir" data-apo="'+x.o+'" style="font-size:13px;cursor:pointer"><div style="font-size:18px">'+x.ic+'</div><div class="t">'+esc(x.n)+'<div style="font-size:11px;color:var(--mut)">'+q+' · '+({casa:"Despesas",mensal:"Custos mensais",alug:"Aluguel",cartao:"Cartão"})[x.o]+' · '+esc(cwNome(x.w))+'</div></div><b class="bad">'+brl(x.v)+'</b></div>';
+  return '<div class="ir" data-apo="'+x.o+'" data-apd="'+(x.d||'')+'" style="font-size:13px;cursor:pointer"><div style="font-size:18px">'+x.ic+'</div><div class="t">'+esc(x.n)+'<div style="font-size:11px;color:var(--mut)">'+q+' · '+({casa:"Despesas",mensal:"Custos mensais",alug:"Aluguel",cartao:"Cartão"})[x.o]+' · '+esc(cwNome(x.w))+'</div></div><b class="bad">'+brl(x.v)+'</b></div>';
 }
 function renderAP(){
   var h=hoje(),hm=h.slice(0,7),fm=hm+"-"+p2(diasDoMes(hm)),f30=addDias(h,30);
@@ -4143,13 +4143,21 @@ function renderAP(){
   hh+=L30.length?L30.map(apLinha).join("")+kv("Total nos próximos 30 dias",brl(t30),"bad"):'<div style="font-size:13px;color:var(--mut)">Nada a pagar nos próximos 30 dias.</div>';
   r.innerHTML=hh;
 }
+/* v100 · aluguel atrasado: pagar direto pelo aviso, Resumo, Agenda e Início (a lista do aluguel não muda) */
+function apPagar(o,d0){
+  if(o==="alug"&&d0&&d0<hoje()&&alug.on&&!alug.pg[d0]){
+    cwPick(alug.aw||"C","Aluguel do veículo ("+fmtBR(d0).slice(0,5)+")",alug.valor,function(w){delete alug.nao[d0];alug.pg[d0]={d:hoje(),v:alug.valor,w:w};saveCats();render();toast("✅ Aluguel de "+fmtBR(d0).slice(0,5)+" pago hoje ("+brl(alug.valor)+") pela carteira "+cwNome(w)+".")});
+    return;
+  }
+  apVai(o);
+}
 function apVai(o){
   if(o==="casa"){aba(7);return}
   if(o==="cartao"){aba(7);try{$("cc7").scrollIntoView({block:"start"})}catch(x){}return}
   aba(8);gcSet("M");if(o==="alug")try{$("alcard").scrollIntoView({block:"start"})}catch(x){}
 }
 $("apini").onclick=function(){aba(2);try{$("apres").scrollIntoView({block:"start"})}catch(x){}};
-$("aptx").onclick=function(e){var b=e.target.closest("[data-apo]");if(b)apVai(b.getAttribute("data-apo"))};
+$("aptx").onclick=function(e){var b=e.target.closest("[data-apo]");if(b)apPagar(b.getAttribute("data-apo"),b.getAttribute("data-apd"))};
 function alertasMensais(){
   var out=[],h=hoje(),hm=h.slice(0,7),dm=diasDoMes(hm),hd=+h.slice(8,10);
   venc.forEach(function(v){
@@ -4447,7 +4455,7 @@ function avAchar(key){var L=agItens(addDias(hoje(),366));for(var i=0;i<L.length;
 $("avl").onclick=function(ev){
   var b=ev.target.closest("button");if(!b)return;var k;
   if((k=b.getAttribute("data-avo"))){avOff[k]=1;saveCats();toast("🔕 Aviso desligado para este item");avRender();return}
-  if((k=b.getAttribute("data-avp"))){var it=avAchar(k);$("ov20").className="";if(it)apVai(it.o);return}
+  if((k=b.getAttribute("data-avp"))){var it=avAchar(k);$("ov20").className="";if(it)apPagar(it.o,it.semDia?"":it.d);return}
   if((k=b.getAttribute("data-avr"))){var c=avAchar(k);$("ov20").className="";if(c)agAbre(c,true);return}
   if((k=b.getAttribute("data-avc"))){var l=avAchar(k);if(l)lemConclui(l.lid);avRender();return}
 };
@@ -4503,7 +4511,7 @@ function agAvUI(){
 $("agav").onclick=function(ev){var b=ev.target.closest("[data-av]");if(!b||!agIt)return;avCfg[agIt.k0]=+b.getAttribute("data-av");delete avOff[agIt.key];saveCats();agAvUI();renderAg()};
 $("agbt").onclick=function(ev){
   var b=ev.target.closest("[data-ag]");if(!b||!agIt)return;var a=b.getAttribute("data-ag"),it=agIt;
-  if(a==="pagar"){$("ov17").className="";apVai(it.o);return}
+  if(a==="pagar"){$("ov17").className="";apPagar(it.o,it.semDia?"":it.d);return}
   if(a==="concluir"){$("ov17").className="";lemConclui(it.lid);return}
   if(a==="edlem"){$("ov17").className="";lfAbre("lem",it.lid);return}
   if(a==="edcob"){$("ov17").className="";lfAbre("cob",it.aid);return}
@@ -4612,7 +4620,7 @@ function renderProx(){
   h+='<div style="margin-top:8px">'+(pxL.length?pxL.slice(0,3).map(function(x,i){return '<div class="vr" data-px="'+i+'"><span>'+x.ic+'</span><div class="t">'+esc(x.t)+'<small>'+(x.tipo==="cob"?esc(x.desc)+' · ':'')+avQuando(x.d)+'</small></div><b class="'+(x.tipo==="cob"?'ok':'bad')+'">'+(x.tipo==="cob"?'+':'')+brl(x.v)+'</b></div>'}).join("")+(pxL.length>3?'<button type="button" class="lk" data-px="ag" style="margin-top:6px">+ '+(pxL.length-3)+' na Agenda ›</button>':''):'<div class="inf" style="border:0;padding-top:0">✅ Nada a pagar ou receber até o fim do mês.</div>')+'</div>';
   el.innerHTML=h;
 }
-$("proxv").onclick=function(ev){var b=ev.target.closest("[data-px]");if(!b)return;var v=b.getAttribute("data-px");if(v==="ag"){aba(9);return}var it=pxL[+v];if(!it)return;if(it.tipo==="pagar")apVai(it.o);else agAbre(it)};
+$("proxv").onclick=function(ev){var b=ev.target.closest("[data-px]");if(!b)return;var v=b.getAttribute("data-px");if(v==="ag"){aba(9);return}var it=pxL[+v];if(!it)return;if(it.tipo==="pagar")apPagar(it.o,it.semDia?"":it.d);else agAbre(it)};
 var FILC=[["todos","Todos"],["__r","Receitas"],["__d","Despesas"],["__c","Contas"]];
 function renderFilc(){
   var el=$("filc");if(!el)return;var outro=!FILC.some(function(x){return x[0]===fil});

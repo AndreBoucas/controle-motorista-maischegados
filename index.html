@@ -161,6 +161,24 @@ body.fora1 #cwseg{display:none!important}body:not(.fora1) .mtitw{display:none}.m
 .sg button{flex:1 0 auto;border:0;background:none;color:#fff;opacity:.88;padding:8px 10px;border-radius:9px;font-size:13px;font-weight:700;margin:0;width:auto;white-space:nowrap}.sg button.on{background:#fff;color:var(--hd);opacity:1;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .saldo{margin-top:14px}.sempill{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:20px;background:rgba(0,0,0,.78);color:#fff;font-size:14px!important;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.25)}.catrow{display:flex;gap:8px;width:100%;align-items:stretch}.catrow select{flex:1;min-width:0}#catnova{flex:0 0 auto;padding:0 14px;border:1.5px solid var(--hd);border-radius:10px;background:none;color:var(--hd);font-size:14px;font-weight:800;white-space:nowrap}#novaErr{font-size:13px;line-height:1.45;color:var(--bad);font-weight:600}#novaErr:empty{display:none}.sempill:empty{display:none}
 .saldo #saldonota:empty{display:none}
+/* v102 · cartões de saldo por carteira */
+#saldo .sv2{font-size:14px;font-weight:400;letter-spacing:0;line-height:1.35;margin:6px auto 0;max-width:460px;text-align:left}
+#saldo .sv2 div{font-size:14px;font-weight:400;margin-top:0;letter-spacing:0}
+#saldo .sv2 .tot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px 10px}
+#saldo .sv2 .tot small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:700}
+#saldo .sv2 .tot b{font-size:clamp(24px,8vw,30px);font-weight:900;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+#saldo .sv2 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#saldo .sv2 .cd{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:12px 12px 10px;min-width:0}
+#saldo .sv2 .hd{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;opacity:.95}
+#saldo .sv2 .hd i{font-style:normal;width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:14px;flex:none}
+#saldo .sv2 .lb{font-size:11px;opacity:.8;margin-top:10px;font-weight:600}
+#saldo .sv2 .vl{font-size:clamp(19px,6vw,23px);font-weight:900;letter-spacing:-.4px;font-variant-numeric:tabular-nums;line-height:1.15}
+#saldo .sv2 .gr1 .vl{font-size:clamp(24px,8vw,30px)}
+#saldo .sv2 .rw{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding-top:6px;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);font-variant-numeric:tabular-nums}
+#saldo .sv2 .rw+.rw{border-top:0;margin-top:0;padding-top:3px}
+#saldo .sv2 .rw span{opacity:.82}#saldo .sv2 .rw b{font-weight:700;white-space:nowrap}
+#saldo .sv2 .ng{color:#ffd2d2}
+#saldolbl:empty{display:none}
 #cwbar{margin:12px 14px 0}#cwbar:empty{display:none}
 #p1>.st,#p1>#gdpend{margin-left:14px;margin-right:14px}#p1{padding-top:12px}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.ch>b{font-size:16px}
@@ -572,7 +590,7 @@ try{new MutationObserver(function(){
   <div class="st"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 01/12/2026 · v101</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 01/12/2026 · v102</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -2654,7 +2672,7 @@ function render(){
     else{d+=e.valor;cats[e.tipo]=(cats[e.tipo]||0)+e.valor}
   });
   var s=r-d,cm=0,cc=cartaoAj(m+"-01",m+"-31",W==="T"?null:W),trn=(W==="T"?0:trNet(m+"-01",m+"-31",W))+recNet(m+"-01",m+"-31",W);pagasW(m+"-01",m+"-31",W).forEach(function(x){cm+=x.v});s+=cc.aj;
-  $("saldolbl").textContent=W==="T"?"Saldo do mês · Geral":"Saldo do mês · "+cwNome(W);if(W==="T")$("saldo").innerHTML='<span class="swl">'+cwList().map(function(w){var sv=saldoW(m+"-01",m+"-31",w.id);return '<span class="swi"><small>'+w.ic+' '+esc(w.n)+'</small><b'+(sv<0?' class="swn"':'')+'>'+brl(sv)+'</b></span>'}).join("")+'</span>';else $("saldo").textContent=brl(s-cm+trn);$("rec").textContent=brl(r);$("des").textContent=brl(d+cm);$("recD").textContent=brl(recDiaW(diaSel,W));var cxd=cxDia(diaSel,W);$("desD").textContent=brl(lancDiaW(diaSel,W)+cxd);var pgd=pagoCasaDiaW(diaSel,W)-cxd+cartaoPagoDia(diaSel,W==="T"?null:W);$("pgdia").style.display=(pgd>0.004||cxd>0)?"block":"none";$("pgdia").textContent=[cxd>0?"🪙 As despesas do dia incluem "+brl(cxd)+" de caixa":"",pgd>0.004?"+ "+brl(pgd)+" pagos neste dia em contas, aluguel, manutenção ou fatura do cartão (contam só no saldo do mês)":""].filter(Boolean).join(" · ");
+  $("saldolbl").textContent="";$("saldo").innerHTML=svCards(m,W);$("rec").textContent=brl(r);$("des").textContent=brl(d+cm);$("recD").textContent=brl(recDiaW(diaSel,W));var cxd=cxDia(diaSel,W);$("desD").textContent=brl(lancDiaW(diaSel,W)+cxd);var pgd=pagoCasaDiaW(diaSel,W)-cxd+cartaoPagoDia(diaSel,W==="T"?null:W);$("pgdia").style.display=(pgd>0.004||cxd>0)?"block":"none";$("pgdia").textContent=[cxd>0?"🪙 As despesas do dia incluem "+brl(cxd)+" de caixa":"",pgd>0.004?"+ "+brl(pgd)+" pagos neste dia em contas, aluguel, manutenção ou fatura do cartão (contam só no saldo do mês)":""].filter(Boolean).join(" · ");
   $("saldonota").textContent=[(function(){var a=W==="T"?0:trNet(m+"-01",m+"-31",W),b=recNet(m+"-01",m+"-31",W),bc=cxRecNet(m+"-01",m+"-31",W);b-=bc;return [a?"↔️ "+(a>0?"Recebeu ":"Enviou ")+brl(Math.abs(a))+" em transferências":"",b>0.004?"🤝 "+brl(b)+" recebidos de terceiros":"",bc>0?"🪙 "+brl(bc)+" recebidos de caixa":""].filter(Boolean).join(" · ")})(),cm>0?"Inclui "+brl(cm)+" de contas, aluguel, manutenção e caixas pagos":"",cc.apagar>0?"💳 "+brl(cc.apagar)+" no cartão ainda a pagar (não saiu do saldo)":"",cc.depois>0?"💳 "+brl(cc.depois)+" no cartão pagos na fatura de outro mês":"",cc.pag>0?"Inclui "+brl(cc.pag)+" de fatura do cartão paga":""].filter(function(x){return x}).join(" · ");
   var dp=diaSel.split("-"),eh=diaSel===hoje();
   $("diatxt").textContent=(eh&&window.innerWidth<400)?"Hoje · "+dp[2]+"/"+dp[1]:(eh?"Hoje · ":"")+SEM[new Date(+dp[0],+dp[1]-1,+dp[2]).getDay()].slice(0,3).toLowerCase()+", "+dp[2]+"/"+dp[1];$("diatxt").title=dp[2]+"/"+dp[1]+"/"+dp[0];
@@ -4218,7 +4236,7 @@ function renderCwBar(){
   cwList().forEach(function(w){h+='<button type="button" class="'+(cwSel===w.id?'on':'')+'" data-cws="'+w.id+'">'+w.ic+' '+esc(w.n)+'</button>'});
   h+='<button type="button" data-cws="__tr" aria-label="Transferir entre carteiras">↔️</button><button type="button" data-cws="__aj" aria-label="Ajuda desta tela">❓</button>';
   sg.innerHTML=h;
-  var ng='';cwList().forEach(function(w){var sv=saldoW(ini,fim,w.id);if(sv<-0.004)ng+='<button type="button" class="cwneg" data-cws="__cob:'+w.id+'">⚠️ '+w.ic+' '+esc(w.n)+' está negativa em <b>'+brl(-sv)+'</b>. Toque para cobrir com uma transferência ›</button>'});
+  var ng='';cwList().forEach(function(w){var sv=saldoW("0000-01-01",fim,w.id);if(sv<-0.004)ng+='<button type="button" class="cwneg" data-cws="__cob:'+w.id+'">⚠️ '+w.ic+' '+esc(w.n)+' está negativa em <b>'+brl(-sv)+'</b>. Toque para cobrir com uma transferência ›</button>'});
   el.innerHTML=ng+(cwAvisoOk()?'':'<div class="cwav">👛 <b>Novo: carteiras.</b> Separe o dinheiro das corridas do dinheiro pessoal (salário, contas de casa). Ao lançar ou pagar, você escolhe a carteira. Metas e números das corridas usam só a carteira Corridas.<br><button type="button" data-cws="__man">Saiba mais</button><button type="button" data-cws="__av">Entendi</button></div>');
 }
 function cwBarClick(ev){
@@ -4249,7 +4267,7 @@ function cwPick(sug,tit,val,cb,modo){
   cpModo=modo||"";$("cpt").textContent=cpModo==="entra"?"👛 Em qual carteira entra?":"👛 De qual carteira sai?";
   cpCb=cb;cpV=+val||0;cpT=tit;sug=cwN(sug);var m=hoje().slice(0,7);
   $("cpi").innerHTML=esc(tit)+(val>0?" · <b>"+brl(val)+"</b>":"")+(cpModo==="entra"?'<br>Toque na carteira que vai receber. O valor entra no saldo dela.':'<br>Toque na carteira que vai pagar. O valor sai do saldo dela.');
-  $("cpl").innerHTML=cwList().map(function(w){var s=saldoW(m+"-01",m+"-31",w.id);return '<button type="button" class="cpb'+(w.id===sug?' on':'')+'" data-cp="'+w.id+'"><span>'+w.ic+' '+esc(w.n)+(w.id===sug?' <small>· sugerida</small>':'')+'</span><small>Saldo do mês: <b class="'+(s<0?'bad':'ok')+'">'+brl(s)+'</b></small></button>'}).join("");
+  $("cpl").innerHTML=cwList().map(function(w){var s=saldoW("0000-01-01",m+"-31",w.id);return '<button type="button" class="cpb'+(w.id===sug?' on':'')+'" data-cp="'+w.id+'"><span>'+w.ic+' '+esc(w.n)+(w.id===sug?' <small>· sugerida</small>':'')+'</span><small>Saldo atual: <b class="'+(s<0?'bad':'ok')+'">'+brl(s)+'</b></small></button>'}).join("");
   $("ov14").className="on";
 }
 $("cpl").onclick=function(ev){var b=ev.target.closest("[data-cp]");if(!b)return;var f=cpCb,w=b.getAttribute("data-cp"),pv=cpV,pt=cpT;cpCb=null;$("ov14").className="";if(f){if(cpModo==="entra")f(w);else cwCheck(w,pv,pt,hoje(),function(){f(w)})}};
@@ -4347,14 +4365,14 @@ function apPorCw(Lm,hm,fm){
 $("rcw").onchange=function(){relW=this.value;renderRel()};
 
 /* ===== Carteiras independentes: saldo insuficiente e cobertura ===== */
-function cwSaldoMes(w,d){var m=(d||hoje()).slice(0,7);return saldoW(m+"-01",m+"-31",w)}
+function cwSaldoMes(w,d){var m=(d||hoje()).slice(0,7);return saldoW("0000-01-01",m+"-31",w)}
 function cwCheck(w,v,desc,d,ok){
   w=cwN(w);d=d||hoje();var s=cwSaldoMes(w,d);
   if(!(v>0)||s>=v-0.004){ok();return}
   var falta=Math.round((v-s)*100)/100,m=d.slice(0,7);ckOk=ok;ck={w:w,v:falta,d:d,desc:desc};
-  $("ckt").innerHTML='<b>'+esc(cwNome(w))+'</b> não tem saldo para '+esc(desc)+' ('+brl(v)+').<br>Saldo do mês: <b class="'+(s<0?'bad':'')+'">'+brl(s)+'</b> · Faltam <b class="bad">'+brl(falta)+'</b> para não ficar negativa.';
+  $("ckt").innerHTML='<b>'+esc(cwNome(w))+'</b> não tem saldo para '+esc(desc)+' ('+brl(v)+').<br>Saldo atual: <b class="'+(s<0?'bad':'')+'">'+brl(s)+'</b> · Faltam <b class="bad">'+brl(falta)+'</b> para não ficar negativa.';
   var op=cwList().filter(function(x){return x.id!==w&&cwSaldoMes(x.id,d)>=falta-0.004});
-  $("ckl").innerHTML=op.length?op.map(function(x){return '<button type="button" class="cpb" data-ck="'+x.id+'"><span>↔️ Transferir '+brl(falta)+' de '+x.ic+' '+esc(x.n)+'</span><small>Saldo do mês: <b class="ok">'+brl(cwSaldoMes(x.id,d))+'</b> · depois paga</small></button>'}).join(""):'<div style="font-size:13px;color:var(--mut);line-height:1.4;margin-bottom:8px">Nenhuma outra carteira tem saldo para cobrir esse valor.</div>';
+  $("ckl").innerHTML=op.length?op.map(function(x){return '<button type="button" class="cpb" data-ck="'+x.id+'"><span>↔️ Transferir '+brl(falta)+' de '+x.ic+' '+esc(x.n)+'</span><small>Saldo atual: <b class="ok">'+brl(cwSaldoMes(x.id,d))+'</b> · depois paga</small></button>'}).join(""):'<div style="font-size:13px;color:var(--mut);line-height:1.4;margin-bottom:8px">Nenhuma outra carteira tem saldo para cobrir esse valor.</div>';
   $("ov15").className="on";
 }
 $("ckl").onclick=function(ev){
@@ -5016,6 +5034,19 @@ $("apdok").onclick=function(){
   $("ov21").className="";
   cwPick(alug.aw||"C","Aluguel do veículo ("+fmtBR(k).slice(0,5)+")",alug.valor,function(w){delete alug.nao[k];alug.pg[k]={d:d,v:alug.valor,w:w};saveCats();render();toast("✅ Aluguel de "+fmtBR(k).slice(0,5)+" pago em "+fmtBR(d).slice(0,5)+" ("+brl(alug.valor)+") pela carteira "+cwNome(w)+".")});
 };
+
+/* v102 · cartões de saldo: saldo atual (acumulado) de cada carteira */
+function svCards(m,W){
+  var ant=proxMes(m,-1),AB=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],NM=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],na=AB[+ant.slice(5,7)-1],hm=hoje().slice(0,7);
+  var lb=m===hm?"Saldo atual":m<hm?"Saldo no fim de "+NM[+m.slice(5,7)-1]:"Saldo previsto";
+  var fim=m+"-"+p2(diasDoMes(m));
+  function f(v){return '<span class="'+(v<-0.004?'ng':'')+'">'+brl(v)+'</span>'}
+  function dad(w){var mes=saldoW(m+"-01",fim,w),vei=saldoW("0000-01-01",ant+"-31",w);return {mes:mes,vei:vei,atu:mes+vei}}
+  var L=W==="T"?cwList():cwList().filter(function(x){return x.id===W}),tot=0;
+  var cards=L.map(function(w){var x=dad(w.id);tot+=x.atu;
+    return '<div class="cd"><div class="hd"><i>'+w.ic+'</i>'+esc(w.n)+'</div><div class="lb">'+lb+'</div><div class="vl">'+f(x.atu)+'</div><div class="rw"><span>'+(m===hm?"Este mês":NM[+m.slice(5,7)-1].charAt(0).toUpperCase()+NM[+m.slice(5,7)-1].slice(1))+'</span><b>'+(x.mes>0.004?'+':'')+f(x.mes)+'</b></div><div class="rw"><span>Veio de '+na+'</span><b>'+f(x.vei)+'</b></div></div>'}).join("");
+  return '<div class="sv2">'+(W==="T"&&L.length>1?'<div class="tot"><small>'+lb+'</small><b>'+f(tot)+'</b></div>':'')+'<div class="gr'+(L.length===1?' gr1':'')+'">'+cards+'</div></div>';
+}
 /* ===== Campos de dinheiro no formato da moeda (digita só números: 5000 → 50,00) ===== */
 var MOEDA_IDS=["valor","sval","d6v","s7v","s8v","cdp","vtot","mmes","mdia","alv","alkx","alcau","trv","agv","lfv","d6cvr","vcvr","cxv","cxrv"];
 function moedaFmt(c){var s=String(c);while(s.length<3)s="0"+s;var i=s.slice(0,-2).replace(/^0+(?=\d)/,""),d=s.slice(-2);return i.replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+d}

@@ -179,6 +179,9 @@ body.fora1 #cwseg{display:none!important}body:not(.fora1) .mtitw{display:none}.m
 #saldo .sv2 .rw span{opacity:.82}#saldo .sv2 .rw b{font-weight:700;white-space:nowrap}
 #saldo .sv2 .ng{color:#ffd2d2}
 #saldolbl:empty{display:none}
+#saldo .sv2 .tot small{display:flex;align-items:center;gap:6px}
+#saldo .sv2 .eye{border:0;background:rgba(255,255,255,.18);color:inherit;border-radius:999px;width:32px;height:32px;font-size:16px;line-height:1;padding:0;display:grid;place-items:center;cursor:pointer;letter-spacing:0}
+#saldo .sv2 .oc{letter-spacing:1px}
 #saldo .sv2 .vl{margin-top:8px}
 #saldo .sv2 .rw2{margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.18)}
 #saldo .sv2 .rw2 span{display:block;font-size:11px;opacity:.8;font-weight:600}
@@ -594,7 +597,7 @@ try{new MutationObserver(function(){
   <div class="st"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 02/12/2026 · v108</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 02/12/2026 · v109</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -2679,7 +2682,7 @@ function render(){
   });
   var s=r-d,cm=0,cc=cartaoAj(m+"-01",m+"-31",W==="T"?null:W),trn=(W==="T"?0:trNet(m+"-01",m+"-31",W))+recNet(m+"-01",m+"-31",W);pagasW(m+"-01",m+"-31",W).forEach(function(x){cm+=x.v});s+=cc.aj;
   $("saldolbl").textContent="";$("saldo").innerHTML=svCards(m,W);$("rec").textContent=brl(r);$("des").textContent=brl(d+cm);$("recD").textContent=brl(recDiaW(diaSel,W));var cxd=cxDia(diaSel,W);$("desD").textContent=brl(lancDiaW(diaSel,W)+cxd);var pgd=pagoCasaDiaW(diaSel,W)-cxd+cartaoPagoDia(diaSel,W==="T"?null:W);$("pgdia").style.display=(pgd>0.004||cxd>0)?"block":"none";$("pgdia").textContent=[cxd>0?"🪙 As despesas do dia incluem "+brl(cxd)+" de caixa":"",pgd>0.004?"+ "+brl(pgd)+" pagos neste dia em contas, aluguel, manutenção ou fatura do cartão (contam só no saldo do mês)":""].filter(Boolean).join(" · ");
-  $("saldonota").textContent=[(function(){var a=W==="T"?0:trNet(m+"-01",m+"-31",W),b=recNet(m+"-01",m+"-31",W),bc=cxRecNet(m+"-01",m+"-31",W);b-=bc;return [a?"↔️ "+(a>0?"Recebeu ":"Enviou ")+brl(Math.abs(a))+" em transferências":"",b>0.004?"🤝 "+brl(b)+" recebidos de terceiros":"",bc>0?"🪙 "+brl(bc)+" recebidos de caixa":""].filter(Boolean).join(" · ")})(),cm>0?"Inclui "+brl(cm)+" de contas, aluguel, manutenção e caixas pagos":"",cc.apagar>0?"💳 "+brl(cc.apagar)+" no cartão ainda a pagar (não saiu do saldo)":"",cc.depois>0?"💳 "+brl(cc.depois)+" no cartão pagos na fatura de outro mês":"",cc.pag>0?"Inclui "+brl(cc.pag)+" de fatura do cartão paga":""].filter(function(x){return x}).join(" · ");
+  $("saldonota").textContent=svOc()?"":[(function(){var a=W==="T"?0:trNet(m+"-01",m+"-31",W),b=recNet(m+"-01",m+"-31",W),bc=cxRecNet(m+"-01",m+"-31",W);b-=bc;return [a?"↔️ "+(a>0?"Recebeu ":"Enviou ")+brl(Math.abs(a))+" em transferências":"",b>0.004?"🤝 "+brl(b)+" recebidos de terceiros":"",bc>0?"🪙 "+brl(bc)+" recebidos de caixa":""].filter(Boolean).join(" · ")})(),cm>0?"Inclui "+brl(cm)+" de contas, aluguel, manutenção e caixas pagos":"",cc.apagar>0?"💳 "+brl(cc.apagar)+" no cartão ainda a pagar (não saiu do saldo)":"",cc.depois>0?"💳 "+brl(cc.depois)+" no cartão pagos na fatura de outro mês":"",cc.pag>0?"Inclui "+brl(cc.pag)+" de fatura do cartão paga":""].filter(function(x){return x}).join(" · ");
   var dp=diaSel.split("-"),eh=diaSel===hoje();
   $("diatxt").textContent=(eh&&window.innerWidth<400)?"Hoje · "+dp[2]+"/"+dp[1]:(eh?"Hoje · ":"")+SEM[new Date(+dp[0],+dp[1]-1,+dp[2]).getDay()].slice(0,3).toLowerCase()+", "+dp[2]+"/"+dp[1];$("diatxt").title=dp[2]+"/"+dp[1]+"/"+dp[0];
   $("diahoje").style.display=eh?"none":"";
@@ -5043,16 +5046,21 @@ $("apdok").onclick=function(){
 };
 
 /* v102 · cartões de saldo: saldo atual (acumulado) de cada carteira */
+/* v109 · olho para ocultar os valores do topo (SALDO e cartões das carteiras) */
+function svOc(){try{return localStorage.getItem("motorista_oc")==="1"}catch(x){return false}}
+function svOcTroca(){var n=!svOc();try{localStorage.setItem("motorista_oc",n?"1":"0")}catch(x){}render()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-eye]");if(b){e.preventDefault();e.stopPropagation();svOcTroca()}},true);
 function svCards(m,W){
   /* v108 · meses que já passaram: SALDO = só o resultado daquele mês (é o valor que passa para o mês seguinte) · v107 · topo: SALDO = saldo anterior + receitas − despesas − aluguel, contas, caixas e manutenção pagos no mês (muda com qualquer lançamento); cartões: só o valor do mês (corridas e despesas do dia a dia) */
   var ant=proxMes(m,-1),NM=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],hm=hoje().slice(0,7);
   var nm=NM[+m.slice(5,7)-1],lb=m===hm?"Este mês":nm.charAt(0).toUpperCase()+nm.slice(1);
   var fim=m+"-"+p2(diasDoMes(m));
-  function f(v){return '<span class="'+(v<-0.004?'ng':'')+'">'+brl(v)+'</span>'}
+  var oc=svOc();
+  function f(v){return oc?'<span class="oc">R$ ••••••</span>':'<span class="'+(v<-0.004?'ng':'')+'">'+brl(v)+'</span>'}
   var L=W==="T"?cwList():cwList().filter(function(x){return x.id===W}),geral=W==="T"&&L.length>1,sa=0;
   var cards=L.map(function(w){var pg=pagasW(m+"-01",fim,w.id).reduce(function(t,x){return t+x.v},0),mes=saldoW(m+"-01",fim,w.id)+pg;sa+=(m<hm?0:saldoW(ant+"-01",ant+"-31",w.id))+saldoW(m+"-01",fim,w.id);
     return '<div class="cd"><div class="hd"><i>'+w.ic+'</i>'+esc(w.n)+'</div>'+(geral?'':'<div class="lb">'+lb+'</div>')+'<div class="vl">'+f(mes)+'</div></div>'}).join("");
-  return '<div class="sv2"><div class="tot"><small>Saldo</small><b>'+f(sa)+'</b></div><div class="gr'+(L.length===1?' gr1':'')+'">'+cards+'</div></div>';
+  return '<div class="sv2"><div class="tot"><small>Saldo <button type="button" class="eye" data-eye="1" aria-label="'+(oc?'Mostrar valores':'Ocultar valores')+'">'+(oc?'🙈':'👁️')+'</button></small><b>'+f(sa)+'</b></div><div class="gr'+(L.length===1?' gr1':'')+'">'+cards+'</div></div>';
 }
 /* ===== Campos de dinheiro no formato da moeda (digita só números: 5000 → 50,00) ===== */
 var MOEDA_IDS=["valor","sval","d6v","s7v","s8v","cdp","vtot","mmes","mdia","alv","alkx","alcau","trv","agv","lfv","d6cvr","vcvr","cxv","cxrv"];

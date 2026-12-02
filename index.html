@@ -590,7 +590,7 @@ try{new MutationObserver(function(){
   <div class="st"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 01/12/2026 · v102</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 01/12/2026 · v103</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -4236,7 +4236,7 @@ function renderCwBar(){
   cwList().forEach(function(w){h+='<button type="button" class="'+(cwSel===w.id?'on':'')+'" data-cws="'+w.id+'">'+w.ic+' '+esc(w.n)+'</button>'});
   h+='<button type="button" data-cws="__tr" aria-label="Transferir entre carteiras">↔️</button><button type="button" data-cws="__aj" aria-label="Ajuda desta tela">❓</button>';
   sg.innerHTML=h;
-  var ng='';cwList().forEach(function(w){var sv=saldoW("0000-01-01",fim,w.id);if(sv<-0.004)ng+='<button type="button" class="cwneg" data-cws="__cob:'+w.id+'">⚠️ '+w.ic+' '+esc(w.n)+' está negativa em <b>'+brl(-sv)+'</b>. Toque para cobrir com uma transferência ›</button>'});
+  var ng='';cwList().forEach(function(w){var sv=cwSaldoMes(w.id,ini);if(sv<-0.004)ng+='<button type="button" class="cwneg" data-cws="__cob:'+w.id+'">⚠️ '+w.ic+' '+esc(w.n)+' está negativa em <b>'+brl(-sv)+'</b>. Toque para cobrir com uma transferência ›</button>'});
   el.innerHTML=ng+(cwAvisoOk()?'':'<div class="cwav">👛 <b>Novo: carteiras.</b> Separe o dinheiro das corridas do dinheiro pessoal (salário, contas de casa). Ao lançar ou pagar, você escolhe a carteira. Metas e números das corridas usam só a carteira Corridas.<br><button type="button" data-cws="__man">Saiba mais</button><button type="button" data-cws="__av">Entendi</button></div>');
 }
 function cwBarClick(ev){
@@ -4267,7 +4267,7 @@ function cwPick(sug,tit,val,cb,modo){
   cpModo=modo||"";$("cpt").textContent=cpModo==="entra"?"👛 Em qual carteira entra?":"👛 De qual carteira sai?";
   cpCb=cb;cpV=+val||0;cpT=tit;sug=cwN(sug);var m=hoje().slice(0,7);
   $("cpi").innerHTML=esc(tit)+(val>0?" · <b>"+brl(val)+"</b>":"")+(cpModo==="entra"?'<br>Toque na carteira que vai receber. O valor entra no saldo dela.':'<br>Toque na carteira que vai pagar. O valor sai do saldo dela.');
-  $("cpl").innerHTML=cwList().map(function(w){var s=saldoW("0000-01-01",m+"-31",w.id);return '<button type="button" class="cpb'+(w.id===sug?' on':'')+'" data-cp="'+w.id+'"><span>'+w.ic+' '+esc(w.n)+(w.id===sug?' <small>· sugerida</small>':'')+'</span><small>Saldo atual: <b class="'+(s<0?'bad':'ok')+'">'+brl(s)+'</b></small></button>'}).join("");
+  $("cpl").innerHTML=cwList().map(function(w){var s=cwSaldoMes(w.id,m+"-01");return '<button type="button" class="cpb'+(w.id===sug?' on':'')+'" data-cp="'+w.id+'"><span>'+w.ic+' '+esc(w.n)+(w.id===sug?' <small>· sugerida</small>':'')+'</span><small>Saldo atual: <b class="'+(s<0?'bad':'ok')+'">'+brl(s)+'</b></small></button>'}).join("");
   $("ov14").className="on";
 }
 $("cpl").onclick=function(ev){var b=ev.target.closest("[data-cp]");if(!b)return;var f=cpCb,w=b.getAttribute("data-cp"),pv=cpV,pt=cpT;cpCb=null;$("ov14").className="";if(f){if(cpModo==="entra")f(w);else cwCheck(w,pv,pt,hoje(),function(){f(w)})}};
@@ -4365,7 +4365,8 @@ function apPorCw(Lm,hm,fm){
 $("rcw").onchange=function(){relW=this.value;renderRel()};
 
 /* ===== Carteiras independentes: saldo insuficiente e cobertura ===== */
-function cwSaldoMes(w,d){var m=(d||hoje()).slice(0,7);return saldoW("0000-01-01",m+"-31",w)}
+/* v103 · saldo = o que sobrou no mês anterior + resultado do mês (não acumula meses mais antigos) */
+function cwSaldoMes(w,d){var m=(d||hoje()).slice(0,7);return saldoW(proxMes(m,-1)+"-01",m+"-31",w)}
 function cwCheck(w,v,desc,d,ok){
   w=cwN(w);d=d||hoje();var s=cwSaldoMes(w,d);
   if(!(v>0)||s>=v-0.004){ok();return}
@@ -5041,7 +5042,7 @@ function svCards(m,W){
   var lb=m===hm?"Saldo atual":m<hm?"Saldo no fim de "+NM[+m.slice(5,7)-1]:"Saldo previsto";
   var fim=m+"-"+p2(diasDoMes(m));
   function f(v){return '<span class="'+(v<-0.004?'ng':'')+'">'+brl(v)+'</span>'}
-  function dad(w){var mes=saldoW(m+"-01",fim,w),vei=saldoW("0000-01-01",ant+"-31",w);return {mes:mes,vei:vei,atu:mes+vei}}
+  function dad(w){var mes=saldoW(m+"-01",fim,w),vei=saldoW(ant+"-01",ant+"-31",w);return {mes:mes,vei:vei,atu:mes+vei}}
   var L=W==="T"?cwList():cwList().filter(function(x){return x.id===W}),tot=0;
   var cards=L.map(function(w){var x=dad(w.id);tot+=x.atu;
     return '<div class="cd"><div class="hd"><i>'+w.ic+'</i>'+esc(w.n)+'</div><div class="lb">'+lb+'</div><div class="vl">'+f(x.atu)+'</div><div class="rw"><span>'+(m===hm?"Este mês":NM[+m.slice(5,7)-1].charAt(0).toUpperCase()+NM[+m.slice(5,7)-1].slice(1))+'</span><b>'+(x.mes>0.004?'+':'')+f(x.mes)+'</b></div><div class="rw"><span>Veio de '+na+'</span><b>'+f(x.vei)+'</b></div></div>'}).join("");

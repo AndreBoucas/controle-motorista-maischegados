@@ -590,7 +590,7 @@ try{new MutationObserver(function(){
   <div class="st"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 01/12/2026 · v103</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 02/12/2026 · v104</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -2344,6 +2344,7 @@ function renderCl(){
 
 function rPeriodo(){
   var v=$("rper").value,h=new Date(),y=h.getFullYear(),m=h.getMonth(),a,b;
+  if(v==="mes"||v==="ant"){var sm=mk();y=+sm.slice(0,4);m=+sm.slice(5,7)-1} /* v104 · segue o mês escolhido no Início */
   function f(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
   if(v==="mes"){a=new Date(y,m,1);b=new Date(y,m+1,0)}
   else if(v==="ant"){a=new Date(y,m-1,1);b=new Date(y,m,0)}
@@ -2411,7 +2412,8 @@ function relBars(o,tot,cor){
   return h||'<div style="font-size:13px;color:var(--mut)">Sem dados no período.</div>';
 }
 function kv(a,b,c){return '<div class="kv"><span>'+a+'</span><b'+(c?' class="'+c+'"':'')+'>'+b+'</b></div>'}
-function renderRel(){
+function relOpts(){try{var NM=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],sm=mk(),pm=proxMes(sm,-1),o=$("rper").options;for(var i=0;i<o.length;i++){if(o[i].value==="mes")o[i].text=(sm===hoje().slice(0,7)?"Este mês":"Mês escolhido")+" ("+NM[+sm.slice(5,7)-1]+")";if(o[i].value==="ant")o[i].text="Mês anterior ("+NM[+pm.slice(5,7)-1]+")"}}catch(x){}}
+function renderRel(){relOpts();
   if(!cwGet(relW)&&relW!=="T")relW="C";$("rcw").innerHTML='<option value="T">👛 Geral (todas as carteiras)</option>'+cwOpts(relW);$("rcw").value=relW;
   var c=relCalc();
   $("rlbl").textContent="Período: "+relLbl(c);
@@ -5045,7 +5047,7 @@ function svCards(m,W){
   function dad(w){var mes=saldoW(m+"-01",fim,w),vei=saldoW(ant+"-01",ant+"-31",w);return {mes:mes,vei:vei,atu:mes+vei}}
   var L=W==="T"?cwList():cwList().filter(function(x){return x.id===W}),tot=0;
   var cards=L.map(function(w){var x=dad(w.id);tot+=x.atu;
-    return '<div class="cd"><div class="hd"><i>'+w.ic+'</i>'+esc(w.n)+'</div><div class="lb">'+lb+'</div><div class="vl">'+f(x.atu)+'</div><div class="rw"><span>'+(m===hm?"Este mês":NM[+m.slice(5,7)-1].charAt(0).toUpperCase()+NM[+m.slice(5,7)-1].slice(1))+'</span><b>'+(x.mes>0.004?'+':'')+f(x.mes)+'</b></div><div class="rw"><span>Veio de '+na+'</span><b>'+f(x.vei)+'</b></div></div>'}).join("");
+    return '<div class="cd"><div class="hd"><i>'+w.ic+'</i>'+esc(w.n)+'</div><div class="lb">'+lb+'</div><div class="vl">'+f(x.atu)+'</div><div class="rw"><span>'+(m===hm?"Este mês":NM[+m.slice(5,7)-1].charAt(0).toUpperCase()+NM[+m.slice(5,7)-1].slice(1))+'</span><b>'+(x.mes>0.004?'+':'')+f(x.mes)+'</b></div><div class="rw"><span>Saldo anterior</span><b>'+f(x.vei)+'</b></div></div>'}).join("");
   return '<div class="sv2">'+(W==="T"&&L.length>1?'<div class="tot"><small>'+lb+'</small><b>'+f(tot)+'</b></div>':'')+'<div class="gr'+(L.length===1?' gr1':'')+'">'+cards+'</div></div>';
 }
 /* ===== Campos de dinheiro no formato da moeda (digita só números: 5000 → 50,00) ===== */

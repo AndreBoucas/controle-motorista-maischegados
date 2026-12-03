@@ -115,9 +115,9 @@ nav button.on{background:rgba(0,168,143,.17);color:var(--hd)}
 nav button.on b{font-weight:800}
 .mtit{margin:0 14px 10px;padding:10px 14px;border-left:4px solid var(--hd);background:var(--card);border-radius:10px;font-size:16px;font-weight:800}
 #fab{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));right:16px;width:58px;height:58px;border-radius:50%;background:var(--hd);color:#fff;border:4px solid var(--bg);font-size:30px;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:5}
-#ov,#ov2,#ov3,#ov4,#ov5,#ov6,#ov7,#ov8,#ov9,#ov10,#ov11,#ov12,#ov13,#ov14,#ov15,#ov17,#ov18,#ov20,#ov21{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;align-items:flex-end;justify-content:center}
-#ov.on,#ov2.on,#ov3.on,#ov4.on,#ov5.on,#ov6.on,#ov7.on,#ov8.on,#ov9.on,#ov10.on,#ov11.on,#ov12.on,#ov13.on,#ov14.on,#ov15.on,#ov17.on,#ov18.on,#ov20.on,#ov21.on{display:flex}
-#sh,#sh2,#sh3,#sh4,#sh5,#sh6,#sh7,#sh8,#sh9,#sh10,#sh11,#sh12,#sh13,#sh14,#sh15,#sh17,#sh18,#sh20,#sh21{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto}
+#ov,#ov2,#ov3,#ov4,#ov5,#ov6,#ov7,#ov8,#ov9,#ov10,#ov11,#ov12,#ov13,#ov14,#ov15,#ov17,#ov18,#ov20,#ov21,#ov22{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;align-items:flex-end;justify-content:center}
+#ov.on,#ov2.on,#ov3.on,#ov4.on,#ov5.on,#ov6.on,#ov7.on,#ov8.on,#ov9.on,#ov10.on,#ov11.on,#ov12.on,#ov13.on,#ov14.on,#ov15.on,#ov17.on,#ov18.on,#ov20.on,#ov21.on,#ov22.on{display:flex}
+#sh,#sh2,#sh3,#sh4,#sh5,#sh6,#sh7,#sh8,#sh9,#sh10,#sh11,#sh12,#sh13,#sh14,#sh15,#sh17,#sh18,#sh20,#sh21,#sh22{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tabs button{padding:11px;border:0;border-radius:10px;background:var(--in);color:var(--mut);font-weight:700;font-size:15px}
 .tabs button.on.r{background:var(--ok);color:#fff}.tabs button.on.d{background:var(--bad);color:#fff}
@@ -612,7 +612,7 @@ try{new MutationObserver(function(){
   <div class="st"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 02/12/2026 · v110</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 03/12/2026 · v111</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -888,13 +888,20 @@ try{new MutationObserver(function(){
   <div class="bk" style="margin-top:10px"><button id="s8m">Usar a média</button><button id="s8z">Não prever</button></div>
   <button class="pb" id="s8ok">Salvar</button><button id="s8cx">Cancelar</button>
 </div></div>
+<div id="ov22"><div id="sh22">
+  <b style="font-size:17px">📅 De qual mês é essa conta?</b>
+  <div id="cmi" style="font-size:13px;color:var(--mut);margin-top:6px;line-height:1.5"></div>
+  <button class="pb" id="cma"></button>
+  <button id="cmb" style="width:100%;margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--in);color:var(--tx);font-size:15px;font-weight:700"></button>
+</div></div>
 <div id="ov9"><div id="sh9">
   <b id="s9t" style="font-size:17px">Pagamento</b>
   <div id="s9i" style="font-size:13px;color:var(--mut);margin-top:6px;line-height:1.5"></div>
-  <div class="f"><div style="grid-column:1/-1"><label>Data do pagamento</label><input type="date" id="s9d"></div><div style="grid-column:1/-1"><label>👛 Carteira que pagou</label><div class="chips" id="s9w" style="justify-content:flex-start"></div></div></div>
+  <div class="f"><div style="grid-column:1/-1"><label>Data do pagamento</label><input type="date" id="s9d"></div><div style="grid-column:1/-1"><label>👛 Carteira que pagou</label><div class="chips" id="s9w" style="justify-content:flex-start"></div></div><div style="grid-column:1/-1"><label>📅 Conta do mês</label><select id="s9m" class="fsel" style="width:100%"></select></div></div>
   <div id="s9e" style="color:var(--bad);font-size:13px;text-align:center;margin-top:8px"></div>
   <button class="pb" id="s9ok">Salvar</button>
   <button id="s9un" style="width:100%;margin-top:6px;padding:12px;border:0;background:none;color:var(--bad);font-size:15px;font-weight:700">Desmarcar como pago</button>
+  <button id="s9mod" type="button" style="width:100%;margin-top:6px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--in);color:var(--tx);font-size:15px">Abrir o módulo</button>
   <button id="s9cx">Cancelar</button>
 </div></div>
 <div id="ov10"><div id="sh10">
@@ -2144,10 +2151,10 @@ function pagoDataConta(c,mk){
 }
 function pagasCasa(){
   var o=[];
-  contas.forEach(function(c){Object.keys(c.pg||{}).forEach(function(mk){if(!c.pg[mk])return;var v=valorMes(c,mk);if(v>0)o.push({d:pagoDataConta(c,mk),v:v,n:c.nome,o:"casa",ic:cleanIc(c.icone),w:cwN((c.pgw||{})[mk])})})});
+  contas.forEach(function(c){Object.keys(c.pg||{}).forEach(function(mk){if(!c.pg[mk])return;var v=valorMes(c,mk);if(v>0)o.push({d:pagoDataConta(c,mk),v:v,n:c.nome,o:"casa",ic:cleanIc(c.icone),sid:c.id+"|"+mk,w:cwN((c.pgw||{})[mk])})})});
   venc.forEach(function(v){
     if(v.cat!=="M")return;
-    Object.keys(v.pg||{}).forEach(function(mk){if(!v.pg[mk])return;var x=planoReserva(v).filter(function(q){return q.m===mk})[0];if(x)o.push({d:(v.pgd&&v.pgd[mk])||(mk+"-01"),v:x.valor,n:v.nome,o:"mensal",ic:"🗓️",w:cwN((v.pgw||{})[mk])})});
+    Object.keys(v.pg||{}).forEach(function(mk){if(!v.pg[mk])return;var x=planoReserva(v).filter(function(q){return q.m===mk})[0];if(x)o.push({d:(v.pgd&&v.pgd[mk])||(mk+"-01"),v:x.valor,n:v.nome,o:"mensal",ic:"🗓️",sid:v.id+"|"+mk,w:cwN((v.pgw||{})[mk])})});
   });
   servs.forEach(function(x){if(x.valor>0&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.data)))o.push({d:x.data,v:x.valor,n:x.peca,o:"manut",ic:"🔧",sid:x.id,w:cwN(x.cw)})});
   alPagas().forEach(function(x){o.push(x)});
@@ -2164,7 +2171,9 @@ function abrirS9(tipo,id,m){
       dt=tipo==="casa"?pagoDataConta(it,m):((it.pgd&&it.pgd[m])||(m+"-01"));
   s9={tipo:tipo,id:id,m:m,w:cwN((it.pgw||{})[m])};$("s9w").innerHTML=cwChips(s9.w,"data-s9w");
   $("s9t").textContent=it.nome;$("s9i").textContent="Conta de "+mesTxt(m)+(val>0?" · "+brl(val):"")+". Informe o dia em que o dinheiro saiu e de qual carteira.";
-  $("s9d").value=dt;$("s9d").max=hoje();$("s9e").textContent="";$("ov9").className="on";
+  $("s9d").value=dt;$("s9d").max=hoje();$("s9e").textContent="";
+  var ops="";for(var k=-3;k<=1;k++){var mm=proxMes(m,k);ops+='<option value="'+mm+'"'+(mm===m?' selected':'')+'>'+mesTxt(mm)+'</option>'}$("s9m").innerHTML=ops;
+  $("ov9").className="on";
 }
 function s9Aplica(fn){
   if(s9.tipo==="casa")contas=contas.map(function(x){return String(x.id)===String(s9.id)?fn(x):x});
@@ -2939,7 +2948,7 @@ $("lista").onclick=function(ev){
   var tr0=el.getAttribute("data-tr");if(tr0){trAbre(tr0);return}
   var rc0=el.getAttribute("data-rc");if(rc0){var ri=agRecItem(rc0);if(ri)agAbre(ri);return}
   var sg=el.getAttribute("data-sg");
-  if(sg){if(sg==="caixa"){aba(8);gcSet("R");cxTab("C")}else if(sg==="alug"&&el.getAttribute("data-sid")&&alug.pg[el.getAttribute("data-sid")]){apdAbre("ed",el.getAttribute("data-sid"))}else if(sg==="alug"){aba(8);gcSet("M");try{$("alcard").scrollIntoView({block:"start"})}catch(x){}}else if(sg==="mensal"){aba(8);gcSet("M")}else if(sg==="manut"){aba(4);var rr=servs.filter(function(x){return String(x.id)===el.getAttribute("data-sid")})[0];if(rr)abrirS(rr)}else aba(7);return}
+  if(sg){var sd=el.getAttribute("data-sid")||"";if((sg==="casa"||sg==="mensal")&&sd.indexOf("|")>0){abrirS9(sg,sd.split("|")[0],sd.split("|")[1]);return}if(sg==="caixa"){aba(8);gcSet("R");cxTab("C")}else if(sg==="alug"&&el.getAttribute("data-sid")&&alug.pg[el.getAttribute("data-sid")]){apdAbre("ed",el.getAttribute("data-sid"))}else if(sg==="alug"){aba(8);gcSet("M");try{$("alcard").scrollIntoView({block:"start"})}catch(x){}}else if(sg==="mensal"){aba(8);gcSet("M")}else if(sg==="manut"){aba(4);var rr=servs.filter(function(x){return String(x.id)===el.getAttribute("data-sid")})[0];if(rr)abrirS(rr)}else aba(7);return}
   var id=el.getAttribute("data-id");
   var e=dados.filter(function(x){return String(x.id)===id})[0];
   if(e)abrir(e);
@@ -2998,7 +3007,10 @@ $("s9ok").onclick=function(){
   var d=$("s9d").value;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){$("s9e").textContent="Informe a data do pagamento.";return}
   if(d>hoje()){$("s9e").textContent="A data do pagamento não pode ser futura (hoje é "+fmtBR(hoje())+").";return}
+  var nm=$("s9m").value||s9.m;
+  if(nm!==s9.m){var er=cmPode(s9.tipo,s9.id,s9.m,nm);if(er){$("s9e").textContent=er;return}}
   s9Aplica(function(x){var pgd=Object.assign({},x.pgd||{}),pgw=Object.assign({},x.pgw||{});pgd[s9.m]=d;pgw[s9.m]=cwN(s9.w);return Object.assign({},x,{pgd:pgd,pgw:pgw})});
+  if(nm!==s9.m){cmMove(s9.tipo,s9.id,s9.m,nm);toast("✅ Agora é a conta de "+mesTxt(nm)+" · paga em "+fmtBR(d).slice(0,5));return}
   toast("✅ Pagamento: "+fmtBR(d).slice(0,5)+" · "+cwNome(s9.w));
 };
 $("s9un").onclick=function(){
@@ -3116,6 +3128,7 @@ $("d6ok").onclick=function(){
   saveCats();$("ov6").className="";render();
   var nx=!aplica(c,m)?proxima(c,m):null;
   toast(nx?"✅ Salva. Aparece em "+mesTxt(nx):"✅ Despesa salva");
+  try{var pd0=c.pg&&c.pg[m]&&c.pgd&&c.pgd[m];if(pd0&&pd0.slice(0,7)<m&&!cmPode("casa",c.id,m,pd0.slice(0,7)))cmPergunta("casa",c.id,m,pd0.slice(0,7))}catch(x){}
 };
 $("d6dl").onclick=function(){
   if(!d6.arm){d6.arm=true;$("d6dl").textContent="Toque de novo: apaga também o histórico";return}
@@ -4758,10 +4771,16 @@ function dvMonta(k,m,a,b){
   if(b.length){
     h+='<button type="button" class="dvt'+(novo?' dvnew':'')+'" data-dvt="'+k+'" aria-expanded="'+(ab?'true':'false')+'"><div>✅ Já pagas<small>'+cs(b.length)+' · '+brl(tb)+'</small></div><span>'+(ab?'Ocultar ▴':'Ver ▾')+'</span></button>';
     if(ab)h+=b.map(function(x){return x.h.replace('class="ir"','class="ir dvpg"')}).join("");
+    var adi=b.filter(function(x){return x.pd&&String(x.pd).slice(0,7)<m}).length;
+    if(adi)h+='<button type="button" data-cmall="'+k+'|'+m+'" style="width:100%;margin:8px 0 2px;padding:10px;border:1px dashed var(--hd);border-radius:12px;background:none;color:var(--hd);font-size:13px;font-weight:700;text-align:left">📅 '+adi+(adi===1?' conta foi paga':' contas foram pagas')+' antes deste mês. Toque para mover '+(adi===1?'ela':'todas')+' para o mês do pagamento.</button>';
   }
   return h;
 }
 document.addEventListener("click",function(e){
+  var c2=e.target.closest&&e.target.closest("[data-cmall]");
+  if(c2){var kk=c2.getAttribute("data-cmall").split("|"),tp=kk[0]==="D"?"casa":"mensal",m0=kk[1],n=0,falha=0;
+    (tp==="casa"?contas:venc.filter(function(v){return v.cat==="M"})).forEach(function(it){if(!(it.pg&&it.pg[m0]))return;var d0=tp==="casa"?pagoDataConta(it,m0):((it.pgd&&it.pgd[m0])||"");if(!d0||d0.slice(0,7)>=m0)return;var para=d0.slice(0,7);if(cmPode(tp,it.id,m0,para)){falha++;return}cmMove(tp,it.id,m0,para);n++});
+    toast(n?"✅ "+n+(n===1?" conta movida":" contas movidas")+" para o mês do pagamento"+(falha?" · "+falha+" ficaram (o mês do pagamento já tinha essa conta paga)":""):"Nada para mover: o mês do pagamento já tinha essas contas pagas.");return}
   var b=e.target.closest&&e.target.closest("[data-dvt]");if(!b)return;
   var k=b.getAttribute("data-dvt");try{localStorage.setItem("motorista_pagas_"+k,dvAberto(k)?"0":"1")}catch(x){}
   if(k==="D")renderDesp();else renderMensal();
@@ -5073,6 +5092,37 @@ function svCards(m,W){
   var v=oc?'<span class="oc">R$ ••••••</span>':'<span class="'+(sa<-0.004?'ng':'')+'">'+brl(sa)+'</span>';
   return '<div class="sv3"><div class="lr">Saldo</div><div class="vv">'+v+'</div></div>';
 }
+
+/* v111 · mês da conta: mover um pagamento de conta de casa ou custo mensal para outro mês */
+function cmItem(tipo,id){return tipo==="casa"?contas.filter(function(x){return String(x.id)===String(id)})[0]:venc.filter(function(x){return String(x.id)===String(id)})[0]}
+function cmPode(tipo,id,de,para){
+  var it=cmItem(tipo,id);if(!it)return "Conta não encontrada.";
+  if(it.pg&&it.pg[para])return "A conta de "+mesTxt(para)+" já está paga. Desmarque aquele pagamento antes.";
+  if(tipo==="mensal"&&!planoReserva(it).some(function(q){return q.m===para}))return "Esse custo não existe em "+mesTxt(para)+".";
+  return "";
+}
+function cmMove(tipo,id,de,para){
+  function mv(x){
+    var pg=Object.assign({},x.pg||{}),pgd=Object.assign({},x.pgd||{}),pgw=Object.assign({},x.pgw||{});
+    pg[para]=pg[de];delete pg[de];if(pgd[de]){pgd[para]=pgd[de];delete pgd[de]}if(pgw[de]){pgw[para]=pgw[de];delete pgw[de]}
+    var o=Object.assign({},x,{pg:pg,pgd:pgd,pgw:pgw});
+    if(tipo==="casa"){var vd=valorMes(x,de),mvv=Object.assign({},x.mv||{});if(mvv[de]!=null){mvv[para]=mvv[de];delete mvv[de]}else if(vd!=null&&valorMes(x,para)!==vd)mvv[para]=vd;o.mv=mvv}
+    return o;
+  }
+  if(tipo==="casa")contas=contas.map(function(x){return String(x.id)===String(id)?mv(x):x});
+  else venc=venc.map(function(x){return String(x.id)===String(id)?mv(x):x});
+  saveCats();render();
+}
+var cmQ=null;
+function cmPergunta(tipo,id,de,para){
+  var it=cmItem(tipo,id);if(!it)return;cmQ={tipo:tipo,id:id,de:de,para:para};
+  $("cmi").textContent=it.nome+": o pagamento foi em "+mesTxt(para)+", mas a conta está em "+mesTxt(de)+".";
+  $("cma").textContent="É a conta de "+mesTxt(para);$("cmb").textContent="É a conta de "+mesTxt(de)+" (paguei adiantado)";
+  $("ov22").className="on";
+}
+$("cma").onclick=function(){$("ov22").className="";if(cmQ){cmMove(cmQ.tipo,cmQ.id,cmQ.de,cmQ.para);toast("✅ Agora aparece em "+mesTxt(cmQ.para))}cmQ=null};
+$("cmb").onclick=function(){$("ov22").className="";cmQ=null};
+$("s9mod").onclick=function(){$("ov9").className="";if(s9.tipo==="casa")aba(7);else{aba(8);gcSet("M")}};
 /* ===== Campos de dinheiro no formato da moeda (digita só números: 5000 → 50,00) ===== */
 var MOEDA_IDS=["valor","sval","d6v","s7v","s8v","cdp","vtot","mmes","mdia","alv","alkx","alcau","trv","agv","lfv","d6cvr","vcvr","cxv","cxrv"];
 function moedaFmt(c){var s=String(c);while(s.length<3)s="0"+s;var i=s.slice(0,-2).replace(/^0+(?=\d)/,""),d=s.slice(-2);return i.replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+d}

@@ -562,6 +562,11 @@ try{new MutationObserver(function(){
     <div id="codoinfo" style="font-size:11px;color:var(--mut);margin-top:6px;line-height:1.4"></div>
     <button class="pb" id="csv">Salvar cadastro</button>
     <div style="font-size:11px;color:var(--mut);margin-top:8px;line-height:1.4">Nome, veículo e placa aparecem no topo de todas as telas. O CPF identifica você em todos os relatórios e PDFs. CPF, identidade e data de nascimento ficam guardados só neste aparelho e nos seus backups.</div></div>
+  <div class="st"><h3>⛽ Meu rendimento (opcional)</h3>
+    <div style="font-size:12px;color:var(--mut);line-height:1.4;margin-bottom:6px">Só serve para quem usa mais de um combustível (GNV com etanol ou gasolina, ou etanol com gasolina). Se você sabe quanto o seu carro faz, informe aqui. Em branco, o app usa a média padrão e aprende com os seus abastecimentos.</div>
+    <div class="two2"><div><label for="fr_etanol">Etanol (km/L)</label><input id="fr_etanol" inputmode="decimal" maxlength="5" placeholder="Ex: 8"></div><div><label for="fr_gasolina">Gasolina (km/L)</label><input id="fr_gasolina" inputmode="decimal" maxlength="5" placeholder="Ex: 11"></div></div>
+    <div class="two2"><div><label for="fr_gnv">GNV (km/m³)</label><input id="fr_gnv" inputmode="decimal" maxlength="5" placeholder="Ex: 13"></div><div></div></div>
+    <button class="pb" id="frsv">Salvar rendimento</button></div>
   <div class="st"><h3>Minhas categorias</h3><div id="clist"></div>
     <div id="cedit" style="display:none;gap:8px;margin-top:10px"><input id="cin" maxlength="30"><button class="pb" id="cok" style="width:auto;margin:0;padding:0 16px">OK</button></div></div>
   <div class="st" id="aparcard"><h3>🎨 Aparência</h3>
@@ -612,7 +617,7 @@ try{new MutationObserver(function(){
   <div class="st"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 03/12/2026 · v111</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 05/12/2026 · v112</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -807,6 +812,7 @@ try{new MutationObserver(function(){
     <div style="grid-column:1/-1"><label>Tipo de combustível</label><div class="chips" id="fcb" style="justify-content:flex-start"><button type="button" class="chip" data-cb="etanol">Etanol</button><button type="button" class="chip" data-cb="gasolina">Gasolina</button><button type="button" class="chip" data-cb="gnv">GNV</button><button type="button" class="chip" data-cb="eletrico">⚡ Elétrico</button></div></div>
     <div><label id="flitl">Litros abastecidos</label><input type="number" inputmode="decimal" step="0.01" id="flit" placeholder="0"></div>
     <div><label>Odômetro (km)</label><input type="number" inputmode="numeric" id="fodo" placeholder="Km do painel"></div>
+    <div id="fphint" style="grid-column:1/-1;display:none;font-size:12px;color:var(--mut);line-height:1.4"></div>
   </div>
   <div class="f" id="obsWrap" style="margin-top:10px"><div style="grid-column:1/-1"><label>Observação (opcional)</label><input id="obs" maxlength="120" placeholder="Ex: almoço com cliente, troca de pneu, mercado..."></div></div>
   <div id="pgWrap" style="margin-top:10px"><label style="font-size:12px;color:var(--mut);display:block;margin-bottom:4px">Como pagou?</label><div class="chips" id="pgc" style="justify-content:flex-start"><button type="button" class="chip on" data-pg="0">💵 Dinheiro / Pix / Débito</button><button type="button" class="chip" data-pg="1">💳 Cartão de crédito</button></div>
@@ -850,6 +856,7 @@ try{new MutationObserver(function(){
   <button class="dg" id="d4dl" style="display:none"></button>
   <button id="d4cx">Cancelar</button>
 </div></div>
+<div id="fpbar" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--card,#fff);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);z-index:41;max-width:520px;margin:0 auto"></div>
 <div id="toast" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom,0px));background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:40;max-width:90%;text-align:center"></div>
 <div id="ov6"><div id="sh6">
   <b id="d6t" style="font-size:17px">Despesa</b>
@@ -1158,9 +1165,9 @@ var custom=[],customRec=[],recIc={},icSel="💼",turno=null,turnos=[],tdArm=fals
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function loadCats(){try{var r=localStorage.getItem("motorista_cats");custom=r?JSON.parse(r):[]}catch(e){custom=[]}}
 function allDes(){return DES.concat(custom.map(function(n){return [n,n,recIc[n]?cleanIc(recIc[n]):"🏷️"]}))}
-function loadCfg(){try{var r=localStorage.getItem("motorista_cfg");if(r){var c=JSON.parse(r);meta=c.meta||meta;manut=c.manut||[];customRec=c.recs||[];recIc=c.icons||{};perfil=perfilLimpa(c.perfil);venc=c.venc||[];fixos=c.fixos||[];contas=Array.isArray(c.contas)?c.contas:null;turno=c.turno||null;turnos=c.turnos||[];catPrev=(c.catPrev&&typeof c.catPrev==="object")?c.catPrev:{};carts=cwCartsLimpa(c.carts);transf=trLimpa(c.transf);cwUlt=cwUltLimpa(c.cwUlt);agLoad(c);alug=alLimpa(c.alug);caixas=cxLimpa(c.caixas)}}catch(e){}}
+function loadCfg(){try{var r=localStorage.getItem("motorista_cfg");if(r){var c=JSON.parse(r);meta=c.meta||meta;manut=c.manut||[];customRec=c.recs||[];recIc=c.icons||{};perfil=perfilLimpa(c.perfil);venc=c.venc||[];fixos=c.fixos||[];contas=Array.isArray(c.contas)?c.contas:null;turno=c.turno||null;turnos=c.turnos||[];catPrev=(c.catPrev&&typeof c.catPrev==="object")?c.catPrev:{};carts=cwCartsLimpa(c.carts);transf=trLimpa(c.transf);cwUlt=cwUltLimpa(c.cwUlt);agLoad(c);alug=alLimpa(c.alug);caixas=cxLimpa(c.caixas);fuelR=frLimpa(c.fuelR)}}catch(e){}}
 function saveCats(){
-  try{localStorage.setItem("motorista_cats",JSON.stringify(custom));localStorage.setItem("motorista_cfg",JSON.stringify({meta:meta,manut:manut,recs:customRec,icons:recIc,perfil:perfil,venc:venc,contas:contas,turno:turno||0,turnos:turnos,catPrev:catPrev,alug:alug,carts:carts,transf:transf,cwUlt:cwUlt,cobs:cobs,receb:receb,lembr:lembr,avCfg:avCfg,avOff:avOff,avG:avG,caixas:caixas}))}catch(e){}
+  try{localStorage.setItem("motorista_cats",JSON.stringify(custom));localStorage.setItem("motorista_cfg",JSON.stringify({meta:meta,manut:manut,recs:customRec,icons:recIc,perfil:perfil,venc:venc,contas:contas,turno:turno||0,turnos:turnos,catPrev:catPrev,alug:alug,carts:carts,transf:transf,cwUlt:cwUlt,cobs:cobs,receb:receb,lembr:lembr,avCfg:avCfg,avOff:avOff,avG:avG,caixas:caixas,fuelR:fuelR}))}catch(e){}
   agendaArq();
 }
 function info(t){var a=allRec().concat(allDes());for(var i=0;i<a.length;i++)if(a[i][0]===t)return a[i];return [t,t,"🧾"]}
@@ -1309,40 +1316,104 @@ function fcbSet(v){
   $("flitl").textContent=fcb?FUEL[fcb][2]:"Quantidade abastecida";
   $("flit").placeholder=fcb?"0 "+FUEL[fcb][1]:"0";
 }
-function fuelCalc(){
-  var L=dados.filter(function(e){return e.tipo==="Abastecimento"&&e.l>0&&e.o>0}).sort(function(a,b){return a.o-b.o||a.id-b.id}),it=[],km=0,lt=0,vl=0,map={},tp={};
-  for(var i=1;i<L.length;i++){
-    var p=L[i-1],c=L[i],d=c.o-p.o;
-    if(d>0){var cb=c.cb||"",x={id:c.id,data:c.data,l:c.l,o:c.o,valor:c.valor,km:d,kml:d/c.l,cpk:c.valor/d,cb:cb};it.push(x);map[c.id]=x;km+=d;lt+=c.l;vl+=c.valor;
-      var t=tp[cb]||(tp[cb]={km:0,q:0,n:0});t.km+=d;t.q+=c.l;t.n++}
-  }
-  for(var k in tp)tp[k].kml=tp[k].q>0?tp[k].km/tp[k].q:0;
-  return {it:it,map:map,tp:tp,kml:lt>0?km/lt:0,cpk:km>0?vl/km:0};
+function somaDias(d,n){var p=String(d).split("-"),x=new Date(+p[0],+p[1]-1,+p[2]+n);return x.getFullYear()+"-"+p2(x.getMonth()+1)+"-"+p2(x.getDate())}
+var FEQ={etanol:0.7,gasolina:1,gnv:1.15,eletrico:0.55,"":1},fuelR={};
+function frLimpa(o){var r={};if(o&&typeof o==="object")["etanol","gasolina","gnv","eletrico"].forEach(function(k){var v=parseFloat(o[k]);if(v>0&&v<200)r[k]=Math.round(v*10)/10});return r}
+function fuelK(e){return FUEL[e.cb]?e.cb:""}
+function fuelParadas(){
+  var L=dados.filter(function(e){return e.tipo==="Abastecimento"&&e.l>0&&e.o>0}).sort(function(a,b){return a.o-b.o||(a.data<b.data?-1:a.data>b.data?1:0)||a.id-b.id}),P=[];
+  L.forEach(function(e){var p=P[P.length-1];if(p&&p.o===e.o)p.it.push(e);else P.push({o:e.o,data:e.data,it:[e]})});
+  P.forEach(function(p){p.q={};p.v=0;p.it.forEach(function(e){var k=fuelK(e);p.q[k]=(p.q[k]||0)+e.l;p.v+=e.valor||0;if(e.data>p.data)p.data=e.data});p.ks=Object.keys(p.q)});
+  return P;
 }
+/* rendimento aprendido: trechos longos em que só um combustível foi colocado */
+function fuelAprende(P){
+  var ac={},i=0;
+  while(i<P.length){
+    if(P[i].ks.length!==1){i++;continue}
+    var k=P[i].ks[0],j=i;while(j+1<P.length&&P[j+1].ks.length===1&&P[j+1].ks[0]===k)j++;
+    if(j-i>=3){var km=P[j].o-P[i].o,q=0;for(var x=i;x<j;x++)q+=P[x].q[k];var a=ac[k]||(ac[k]={km:0,q:0});a.km+=km;a.q+=q}
+    i=j+1;
+  }
+  var r={};for(var k2 in ac)if(ac[k2].km>=500&&ac[k2].q>0)r[k2]=ac[k2].km/ac[k2].q;return r;
+}
+/* fator de equivalência (em litros de gasolina) de cada combustível */
+function fuelFatores(P){
+  var ap=fuelAprende(P),R={},src={},f={},s=0,n=0;
+  for(var k in FEQ){if(fuelR[k]){R[k]=fuelR[k];src[k]="seu"}else if(ap[k]){R[k]=ap[k];src[k]="aprendido"}}
+  for(var k1 in R){s+=R[k1]/FEQ[k1];n++}
+  var Rg=n?s/n:0;
+  for(var k2 in FEQ)f[k2]=(R[k2]&&Rg)?R[k2]/Rg:FEQ[k2];
+  return {f:f,src:src};
+}
+function fuelJanela(P,S,F){
+  if(S.length<2)return null;
+  var a=S[0],b=S[S.length-1],km=b.o-a.o,q={},v={},eq=0,vt=0;if(km<=0)return null;
+  S.slice(0,-1).forEach(function(p){for(var k in p.q){q[k]=(q[k]||0)+p.q[k]}p.it.forEach(function(e){var k=fuelK(e);v[k]=(v[k]||0)+(e.valor||0)})});
+  dados.forEach(function(e){if(e.tipo==="Abastecimento"&&e.l>0&&!(e.o>0)&&e.data>=a.data&&e.data<b.data){var k=fuelK(e);q[k]=(q[k]||0)+e.l;v[k]=(v[k]||0)+(e.valor||0)}});
+  var ks=Object.keys(q);ks.forEach(function(k){eq+=q[k]*F.f[k];vt+=v[k]||0});if(eq<=0)return null;
+  var kmEq=km/eq,r={},sh={};ks.forEach(function(k){r[k]=kmEq*F.f[k];sh[k]=q[k]*F.f[k]/eq});
+  return {km:km,q:q,v:v,ks:ks,mix:ks.length>1,kmEq:kmEq,r:r,sh:sh,cpk:vt/km,vt:vt,de:a.data,ate:b.data,n:S.length};
+}
+function fuelCalc(){
+  var P=fuelParadas(),F=fuelFatores(P),out={P:P,F:F,map:{},cur:null,ant:null};
+  if(P.length<2)return out;
+  var fim=P[P.length-1].data,d30=somaDias(fim,-30),d60=somaDias(fim,-60);
+  var S=P.filter(function(p){return p.data>d30});if(S.length<2)S=P.slice(-2);
+  out.cur=fuelJanela(P,S,F);
+  var S2=P.filter(function(p){return p.data>d60&&p.data<=d30});out.ant=fuelJanela(P,S2,F);
+  return out;
+}
+function fuelOrd(ks){var o=["gnv","etanol","gasolina","eletrico",""];return ks.slice().sort(function(a,b){return o.indexOf(a)-o.indexOf(b)})}
+function fuelQ(q,k){return (Math.round(q*100)/100).toLocaleString("pt-BR")+" "+fuelU(k)}
 function renderFuel(){
   var f=fuelCalc(),all=dados.filter(function(e){return e.tipo==="Abastecimento"&&e.l>0}),h="";
-  if(!all.length){$("fuelres").innerHTML='<div style="font-size:13px;color:var(--mut);line-height:1.5">Ao lançar um abastecimento (Despesa → Abastecimento), escolha o combustível (etanol, gasolina, GNV ou elétrico) e informe a quantidade e o odômetro. Com dois abastecimentos, o app calcula o consumo e o custo por km.</div>';return}
-  var pr={},ord=["etanol","gasolina","gnv","eletrico",""];
-  all.forEach(function(e){var k=FUEL[e.cb]?e.cb:"",t=pr[k]||(pr[k]={q:0,v:0,n:0});t.q+=e.l;t.v+=e.valor;t.n++});
-  var tipos=ord.filter(function(k){return pr[k]}),varios=tipos.length>1;
+  if(!all.length){$("fuelres").innerHTML='<div style="font-size:13px;color:var(--mut);line-height:1.5">Ao lançar um abastecimento (Despesa → Abastecimento), escolha o combustível (etanol, gasolina, GNV ou elétrico) e informe a quantidade e o odômetro. Não precisa encher o tanque. Com dois abastecimentos com odômetro, o app calcula o consumo e o custo por km.</div>';return}
+  var pr={};all.forEach(function(e){var k=fuelK(e),t=pr[k]||(pr[k]={q:0,v:0,n:0});t.q+=e.l;t.v+=e.valor||0;t.n++});
+  var tipos=fuelOrd(Object.keys(pr)),varios=tipos.length>1;
   h+=kv("Abastecimentos registrados",String(all.length)+(varios?" ("+tipos.map(function(k){return fuelN(k)+" "+pr[k].n}).join(" · ")+")":(tipos[0]?" · "+fuelN(tipos[0]):"")));
-  tipos.forEach(function(k){h+=kv("Preço médio"+(varios||k?" · "+fuelN(k):""),brl(pr[k].v/pr[k].q)+"/"+fuelU(k))});
-  if(f.it.length){
-    var last=f.it[f.it.length-1];
-    ord.forEach(function(k){var t=f.tp[k];if(t&&t.n)h+=kv("Consumo médio"+(varios||k?" · "+fuelN(k):""),fmt1(t.kml)+" km/"+fuelU(k))});
-    h+=kv("Último abastecimento",fmt1(last.kml)+" km/"+fuelU(last.cb)+(varios?" ("+fuelN(last.cb)+")":""))+kv("Custo de combustível por km",brl(f.cpk));
-    var tl=f.tp[last.cb];
-    if(tl&&tl.n>=3){
-      var dif=(last.kml-tl.kml)/tl.kml*100;
-      if(dif<=-15)h+='<div style="font-size:12px;margin-top:8px;color:var(--bad);line-height:1.4">⚠️ O último abastecimento rendeu '+Math.abs(dif).toFixed(0)+'% menos que a média'+(varios?' de '+esc(fuelN(last.cb)):'')+'. Vale checar a calibragem dos pneus, o filtro de ar e o estilo de condução.</div>';
-      else if(dif>=15)h+='<div style="font-size:12px;margin-top:8px;color:var(--ok);line-height:1.4">👍 O último abastecimento rendeu '+dif.toFixed(0)+'% mais que a média'+(varios?' de '+esc(fuelN(last.cb)):'')+'.</div>';
+  tipos.forEach(function(k){if(pr[k].q>0)h+=kv("Preço médio"+(varios||k?" · "+fuelN(k):""),brl(pr[k].v/pr[k].q)+"/"+fuelU(k))});
+  var c=f.cur;
+  if(c){
+    var ks=fuelOrd(c.ks),per=fmtBR(c.de)+" a "+fmtBR(c.ate);
+    h+='<div style="font-size:12px;color:var(--mut);margin:12px 0 2px">Últimos 30 dias · '+per+' · '+fmtN(c.km)+' km</div>';
+    h+=kv("<b>Custo de combustível por km</b>",brl(c.cpk));
+    if(!c.mix){var k0=ks[0];h+=kv("Consumo médio"+(k0?" · "+fuelN(k0):""),fmt1(c.km/c.q[k0])+" km/"+fuelU(k0))}
+    else{
+      h+=kv("Rendimento geral",fmt1(c.kmEq)+" km por litro equivalente");
+      h+=kv("Participação no consumo",ks.map(function(k){return fuelN(k)+" "+Math.round(c.sh[k]*100)+"%"}).join(" · "));
+      h+=kv("Gasto no período",ks.map(function(k){return fuelN(k)+" "+brl(c.v[k]||0)}).join(" · "));
+      ks.forEach(function(k){h+=kv("Rendimento · "+fuelN(k)+' <span style="font-size:11px;color:var(--mut)">(estimado)</span>',fmt1(c.r[k])+" km/"+fuelU(k))});
+      var ck={};ks.forEach(function(k){if(c.q[k]>0&&c.v[k]>0)ck[k]=(c.v[k]/c.q[k])/c.r[k]});
+      Object.keys(ck).length&&(h+=kv("Custo por km · por combustível",fuelOrd(Object.keys(ck)).map(function(k){return fuelN(k)+" "+brl(ck[k])}).join(" · ")));
+      if(ck.gnv){var liq=["etanol","gasolina"].filter(function(k){return ck[k]});
+        liq.forEach(function(k){var d=(ck[k]-ck.gnv)/ck[k]*100;h+='<div style="font-size:12px;margin-top:6px;line-height:1.4;color:'+(d>=0?'var(--ok)':'var(--bad)')+'">'+(d>=0?'💰 Rodar no GNV sai cerca de '+Math.round(d)+'% mais barato por km que '+(k==="gasolina"?"na gasolina":"no etanol")+'.':'⚠️ No período, o GNV saiu cerca de '+Math.round(-d)+'% mais caro por km que '+(k==="gasolina"?"a gasolina":"o etanol")+'.')+'</div>'})}
     }
-    h+='<div style="font-size:12px;color:var(--mut);margin:12px 0 2px">Últimos abastecimentos</div>';
-    f.it.slice(-5).reverse().forEach(function(x){h+=kv(fmtBR(x.data)+(varios||x.cb?" · "+fuelN(x.cb):""),fmt1(x.kml)+" km/"+fuelU(x.cb)+" · "+brl(x.cpk)+"/km")});
-  }else h+='<div style="font-size:12px;color:var(--mut);margin-top:8px">Registre mais um abastecimento com odômetro para ver o consumo.</div>';
-  h+='<div style="font-size:11px;color:var(--mut);margin-top:8px;line-height:1.4">O cálculo considera tanque cheio (ou bateria carregada) em cada abastecimento: os km rodados desde o abastecimento anterior entram no consumo do combustível que você colocou. Etanol e gasolina em litros (km/L), GNV em m³ (km/m³) e elétrico em kWh (km/kWh).</div>';
+    var a=f.ant;
+    if(a&&a.km>=200&&c.km>=200){var dif=(c.kmEq-a.kmEq)/a.kmEq*100;
+      if(dif<=-10)h+='<div style="font-size:12px;margin-top:8px;color:var(--bad);line-height:1.4">⚠️ Nos últimos 30 dias o carro rendeu '+Math.abs(dif).toFixed(0)+'% menos que nos 30 dias anteriores. Vale checar a calibragem dos pneus, o filtro de ar e o estilo de condução.</div>';
+      else if(dif>=10)h+='<div style="font-size:12px;margin-top:8px;color:var(--ok);line-height:1.4">👍 Nos últimos 30 dias o carro rendeu '+dif.toFixed(0)+'% mais que nos 30 dias anteriores.</div>'}
+    h+='<div style="font-size:12px;color:var(--mut);margin:12px 0 2px">Últimas paradas</div>';
+    var P=f.P;P.slice(-5).reverse().forEach(function(p){var i=P.indexOf(p),dk=i>0?p.o-P[i-1].o:0;
+      h+=kv(fmtBR(p.data)+" · "+fuelOrd(p.ks).map(function(k){return fuelN(k)+" "+fuelQ(p.q[k],k)}).join(" + "),brl(p.v)+(dk>0?" · "+fmtN(dk)+" km antes":""))});
+    var srcs=Object.keys(f.F.src).filter(function(k){return c.q[k]>0});
+    h+='<div style="font-size:11px;color:var(--mut);margin-top:8px;line-height:1.4">Média dos últimos 30 dias: km rodados entre a primeira e a última parada ÷ o que foi colocado antes da última (essa ainda vai ser rodada). Não precisa encher o tanque, mas informe o odômetro em todo abastecimento.'+(c.mix?' Com mais de um combustível, o app converte tudo em litros equivalentes de gasolina (1 L de etanol ≈ 0,7 L · 1 m³ de GNV ≈ 1,15 L) e divide os km na proporção do que cada um rende. Por isso o rendimento de cada combustível é estimado; o custo por km é exato.'+(srcs.length?' Usando '+srcs.map(function(k){return fuelN(k)+": "+(f.F.src[k]==="seu"?"seu rendimento":"rendimento aprendido")}).join(", ")+'.':' Para ficar mais perto do seu carro, informe o seu rendimento em Ajustes → Meu rendimento.'):'')+'</div>';
+  }else h+='<div style="font-size:12px;color:var(--mut);margin-top:8px">Registre mais um abastecimento com odômetro para ver o consumo e o custo por km.</div>';
   $("fuelres").innerHTML=h;
 }
+function fpOutro(e){
+  var b=$("fpbar");if(!b)return;
+  b.innerHTML='<div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1;font-size:14px;line-height:1.4">✅ <b>'+esc(fuelN(e.cb))+' salvo</b> · '+fuelQ(e.l,fuelK(e))+' · '+brl(e.valor)+(e.o>0?' · km '+fmtN(e.o):'')+'</div><button type="button" id="fpx" aria-label="Fechar" style="background:none;border:0;color:var(--mut);font-size:18px;padding:0 4px">✕</button></div><button type="button" id="fpgo" style="width:100%;margin-top:8px;padding:12px;border:1px dashed var(--hd);border-radius:10px;background:none;color:var(--hd);font-size:15px;font-weight:700">➕ Outro combustível nesta parada</button>';
+  b.style.display="block";clearTimeout(fpOutro.t);fpOutro.t=setTimeout(function(){b.style.display="none"},20000);
+  $("fpx").onclick=function(){b.style.display="none"};
+  $("fpgo").onclick=function(){b.style.display="none";
+    abrir();$("td").click();cat="Abastecimento";chips();
+    $("data").value=e.data;$("fodo").value=e.o>0?e.o:"";fCw=e.cw||fCw;fCwMan=true;fcbSet("");
+    try{updDel()}catch(x){}
+    var hn=$("fphint");hn.textContent="🔗 Mesma parada do "+fuelN(e.cb)+" de "+fmtBR(e.data)+(e.o>0?" (km "+fmtN(e.o)+")":"")+". Data e odômetro já preenchidos: escolha o combustível, a quantidade e o valor.";hn.style.display="block";
+    try{$("valor").focus()}catch(x){}};
+}
+function frFill(){["etanol","gasolina","gnv"].forEach(function(k){var el=$("fr_"+k);if(el)el.value=fuelR[k]?String(fuelR[k]).replace(".",","):""})}
 function dIso(t){var p=String(t).split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 function r2(x){return Math.round(x*100)/100}
 function planoReserva(v){
@@ -2093,7 +2164,7 @@ function cpfOk(v){
 }
 function cpfFmt(v){var d=String(v||"").replace(/\D/g,"").slice(0,11);return d.replace(/^(\d{3})(\d)/,"$1.$2").replace(/^(\d{3})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d{1,2})$/,".$1-$2")}
 function perfilLimpa(o){o=o&&typeof o==="object"?o:{};return {nome:String(o.nome||"").slice(0,40),veic:String(o.veic||"").slice(0,40),placa:String(o.placa||"").toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,8),cpf:cpfOk(o.cpf)?String(o.cpf).replace(/\D/g,""):"",rg:String(o.rg||"").slice(0,25),nasc:/^\d{4}-\d{2}-\d{2}$/.test(o.nasc||"")?o.nasc:"",odo:Math.max(0,Math.round(+o.odo||0)),odoTs:Math.max(0,Math.round(+o.odoTs||0))}}
-function fillPerfil(){$("cnome").value=perfil.nome;$("ccpf").value=cpfFmt(perfil.cpf||"");$("crg").value=perfil.rg||"";$("cnasc").value=perfil.nasc||"";$("cnasc").max=hoje();$("cerr").textContent="";$("cveic").value=perfil.veic;$("cplaca").value=perfil.placa;$("codo").value=odoAtual()!==null?Math.round(odoAtual()):"";odoInfo()}
+function fillPerfil(){$("cnome").value=perfil.nome;$("ccpf").value=cpfFmt(perfil.cpf||"");$("crg").value=perfil.rg||"";$("cnasc").value=perfil.nasc||"";$("cnasc").max=hoje();$("cerr").textContent="";$("cveic").value=perfil.veic;$("cplaca").value=perfil.placa;$("codo").value=odoAtual()!==null?Math.round(odoAtual()):"";odoInfo();try{frFill()}catch(x){}}
 function perfilUI(){
   var vazio=!perfil.nome&&!perfil.veic&&!perfil.placa;
   $("idn").textContent=vazio?"👤 Toque aqui para fazer seu cadastro":(perfil.nome?"👤 "+perfil.nome:"");
@@ -2630,11 +2701,11 @@ async function zApagar(){
   if(!ok){zShow(5);return}
   ["motorista_v1","motorista_cats","motorista_cfg","motorista_serv","motorista_ult_backup"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
   dados=[];custom=[];customRec=[];recIc={};meta={dia:0,mes:0,dias:0};manut=[];servs=[];fil="todos";cat="uber";
-  turno=null;turnos=[];catPrev={};alug=alLimpa(null);carts=[];transf=[];cwUlt={};cwSel="T";cobs=[];receb=[];lembr=[];avCfg={};avOff={};venc=[];caixas=[];fixos=[];contas=defaultContas();perfil=perfilLimpa(null);fillMeta();fillPerfil();perfilUI();render();aba(1);
+  turno=null;turnos=[];catPrev={};alug=alLimpa(null);carts=[];transf=[];cwUlt={};cwSel="T";cobs=[];receb=[];lembr=[];avCfg={};avOff={};venc=[];caixas=[];fuelR={};fixos=[];contas=defaultContas();perfil=perfilLimpa(null);fillMeta();fillPerfil();perfilUI();render();aba(1);
   gdPausa();arqUI();bultUI();gdUI();setSync("💾 Dados salvos neste aparelho");
   zShow(4);
 }
-function backupJSON(){return JSON.stringify({v:2,dados:dados,servs:servs,meta:meta,manut:manut,cats:custom,recs:customRec,icons:recIc,perfil:perfil,venc:venc,contas:contas,turnos:turnos,catPrev:catPrev,alug:alug,carts:carts,transf:transf,cwUlt:cwUlt,cobs:cobs,receb:receb,lembr:lembr,avCfg:avCfg,avOff:avOff,avG:avG,caixas:caixas})}
+function backupJSON(){return JSON.stringify({v:2,dados:dados,servs:servs,meta:meta,manut:manut,cats:custom,recs:customRec,icons:recIc,perfil:perfil,venc:venc,contas:contas,turnos:turnos,catPrev:catPrev,alug:alug,carts:carts,transf:transf,cwUlt:cwUlt,cobs:cobs,receb:receb,lembr:lembr,avCfg:avCfg,avOff:avOff,avG:avG,caixas:caixas,fuelR:fuelR})}
 function marcaBackup(){try{localStorage.setItem("motorista_ult_backup",String(Date.now()))}catch(e){}}
 function diasBackup(){try{var t=+localStorage.getItem("motorista_ult_backup");return t>0?Math.floor((Date.now()-t)/86400000):null}catch(e){return null}}
 function bultUI(){var d=diasBackup(),e=$("bult");if(!e)return;e.textContent=d===null?"Você ainda não fez nenhum backup.":"Último backup: "+(d===0?"hoje":"há "+d+(d===1?" dia":" dias"))+"."}
@@ -2833,7 +2904,7 @@ function fillRep(){
 var editId=null,exArm=false,dupOk=false;
 function abrir(e){
   editId=e?e.id:null;exArm=false;dupOk=false;fCwMan=!!e;fCw=e?cwOf(e):"C";
-  $("data").value=e?e.data:hoje();$("data").max=hoje();$("valor").value=e?e.valor:"";$("kmin").value=e&&e.km?e.km:"";$("hin").value=e&&e.h?e.h:"";$("hini").value=e&&e.hi?e.hi:"";$("ncor").value=e&&e.nc>0?(e.nc|0):"";$("hfim").value=e&&e.hf?e.hf:"";$("npaus").value=e&&e.np>0?(e.np|0):(e&&e.hf&&e.np===0?0:"");$("mpaus").value=e&&e.mp>0?(e.mp|0):"";$("flit").value=e&&e.l?e.l:"";$("fodo").value=e&&e.o?e.o:"";fcbSet(e&&e.cb||"");$("pgv").value=e&&e.pc?e.pv:"";pgSet(e&&e.pc?1:0);$("obs").value=e&&e.ob?String(e.ob).slice(0,120):"";
+  $("data").value=e?e.data:hoje();$("data").max=hoje();$("valor").value=e?e.valor:"";$("kmin").value=e&&e.km?e.km:"";$("hin").value=e&&e.h?e.h:"";$("hini").value=e&&e.hi?e.hi:"";$("ncor").value=e&&e.nc>0?(e.nc|0):"";$("hfim").value=e&&e.hf?e.hf:"";$("npaus").value=e&&e.np>0?(e.np|0):(e&&e.hf&&e.np===0?0:"");$("mpaus").value=e&&e.mp>0?(e.mp|0):"";$("flit").value=e&&e.l?e.l:"";$("fodo").value=e&&e.o?e.o:"";fcbSet(e&&e.cb||"");$("fphint").style.display="none";$("pgv").value=e&&e.pc?e.pv:"";pgSet(e&&e.pc?1:0);$("obs").value=e&&e.ob?String(e.ob).slice(0,120):"";
   $("err").textContent="";$("sv").textContent=e?"Salvar alterações":"Salvar";
   $("ex").style.display=e?"block":"none";$("ex").textContent="Excluir lançamento";
   if(e){cat=e.tipo;setModo(isR(e.tipo)?"r":"d")}else setModo("r");
@@ -2931,11 +3002,12 @@ $("sv").onclick=function(){
   if(editId){
     var e=dados.filter(function(x){return x.id===editId})[0];
     if(e){ms.push(e.data.slice(0,7));e.tipo=cat;e.valor=v;e.km=km;e.h=h;e.hi=hi;e.hf=hf;e.np=np;e.mp=mp;e.nc=nc;e.l=lit;e.o=od;if(fc)e.cb=fcb;else delete e.cb;if(pv0){if(e.pv!==pv0){delete e.pp;delete e.ppw}e.pc=1;e.pv=pv0}else{delete e.pc;delete e.pv;delete e.pp;delete e.ppw}if(modo==="d")e.ob=ob;e.data=d;e.cw=fCw}
-  }else dados.push(Object.assign({id:Date.now(),tipo:cat,valor:v,km:km,h:h,hi:hi,hf:hf,np:np,mp:mp,nc:nc,l:lit,o:od,ob:ob,data:d,cw:fCw},fc?{cb:fcb}:{},pv0?{pc:1,pv:pv0}:{}));
+  }else{var nId=Date.now();dados.push(Object.assign({id:nId,tipo:cat,valor:v,km:km,h:h,hi:hi,hf:hf,np:np,mp:mp,nc:nc,l:lit,o:od,ob:ob,data:d,cw:fCw},fc?{cb:fcb}:{},pv0?{pc:1,pv:pv0}:{}));var fpE=fc?dados[dados.length-1]:null}
   save(Array.from(new Set(ms)));
   if(cwUlt[cat]!==fCw){cwUlt[cat]=fCw;saveCats()}
   if(fc&&od>0&&od>(odoAtual()||0)){perfil.odo=od;perfil.odoTs=Date.now();saveCats();fillPerfil()}
   var p=d.split("-");cur=new Date(+p[0],+p[1]-1,1);fechar();render();
+  if(typeof fpE!=="undefined"&&fpE)try{fpOutro(fpE)}catch(x){}
 };
 $("ex").onclick=function(){
   if(!exArm){exArm=true;$("ex").textContent="Toque de novo para confirmar";return}
@@ -3337,6 +3409,7 @@ function restauraTexto(rtxt){
         if(l.cwUlt&&typeof l.cwUlt==="object")Object.keys(l.cwUlt).forEach(function(k){if(!cwUlt[k]&&typeof l.cwUlt[k]==="string")cwUlt[k]=l.cwUlt[k].slice(0,12)});
         try{agMescla(l)}catch(x){}
         if(l.alug&&l.alug.on&&!alug.on)alug=alLimpa(l.alug);
+        if(l.fuelR&&!Object.keys(fuelR).length)fuelR=frLimpa(l.fuelR);
         cxLimpa(l.caixas).forEach(function(c){if(!caixas.some(function(y){return y.id===c.id}))caixas=caixas.concat([c])});
         if(l.catPrev&&typeof l.catPrev==="object")Object.keys(l.catPrev).forEach(function(k){if(+l.catPrev[k]>0&&catPrev[k]==null)catPrev[k]=+l.catPrev[k]});
         (l.turnos||[]).forEach(function(x){if(x&&x.id&&x.ini&&x.mt>0&&!turnos.some(function(y){return y.id===x.id}))turnos=turnos.concat([{id:+x.id,ini:+x.ini,fim:+x.fim||0,mt:+x.mt,mp:+x.mp||0}])});
@@ -3669,7 +3742,7 @@ $("lkfok").onclick=async function(){
     try{await idbClear("fotos");await idbClear("cfg");arqH=null;arqEst=""}catch(e){}
     ["motorista_v1","motorista_cats","motorista_cfg","motorista_serv","motorista_ult_backup"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
     dados=[];custom=[];customRec=[];recIc={};meta={dia:0,mes:0,dias:0};manut=[];servs=[];fil="todos";cat="uber";
-    turno=null;turnos=[];catPrev={};alug=alLimpa(null);carts=[];transf=[];cwUlt={};cwSel="T";cobs=[];receb=[];lembr=[];avCfg={};avOff={};venc=[];caixas=[];fixos=[];contas=defaultContas();perfil=perfilLimpa(null);fillMeta();fillPerfil();perfilUI();
+    turno=null;turnos=[];catPrev={};alug=alLimpa(null);carts=[];transf=[];cwUlt={};cwSel="T";cobs=[];receb=[];lembr=[];avCfg={};avOff={};venc=[];caixas=[];fuelR={};fixos=[];contas=defaultContas();perfil=perfilLimpa(null);fillMeta();fillPerfil();perfilUI();
     try{gdPausa();gdUI()}catch(e){}
   }
   try{localStorage.removeItem("motorista_lock")}catch(e){}
@@ -4297,6 +4370,7 @@ function cwFormUI(){
   $("cwhint").textContent=modo==="r"?(fCw==="C"?"Entra no lucro das corridas e nas metas.":"Fica em "+cwNome(fCw)+". Não entra nas metas nem no lucro das corridas."):(fCw==="C"?"Sai da carteira Corridas e conta no custo das corridas (meta do dia).":"Sai da carteira "+cwNome(fCw)+". Não conta no custo das corridas nem nas metas.");
   if(modo==="r"){var sh=fCw==="C"?"":"none";["kmWrap","hWrap","hiWrap","crWrap","hfWrap","npWrap","mpWrap"].forEach(function(i){$(i).style.display=sh})}
 }
+$("frsv").onclick=function(){var o={};["etanol","gasolina","gnv"].forEach(function(k){o[k]=String($("fr_"+k).value||"").replace(",",".")});fuelR=frLimpa(o);saveCats();frFill();render();toast(Object.keys(fuelR).length?"⛽ Rendimento salvo":"⛽ Rendimento em branco: o app usa a média padrão")};
 $("cwc").onclick=function(ev){var b=ev.target.closest("[data-fw]");if(!b)return;fCw=b.getAttribute("data-fw");fCwMan=true;cwFormUI()};
 
 /* escolher a carteira ao pagar */

@@ -366,7 +366,7 @@ header .saldo{margin-top:10px!important;text-align:left}
 #saldo .sv3 .oc{letter-spacing:1px}
 header .sempill{margin-top:10px!important;padding:5px 12px!important;font-size:12.5px!important}
 header #saldonota{margin-top:4px!important}
-</style>
+#rsnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 10px}#rsnav::-webkit-scrollbar{display:none}#rsnav button{border:1px solid var(--bd);background:var(--card,#fff);color:var(--tx);border-radius:12px;padding:7px 2px;font-size:11.5px;font-weight:700;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rsnav button i{font-style:normal;font-size:19px}#rsnav button.on{background:var(--hd);border-color:var(--hd);color:#fff}.rsg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rsg>div{background:var(--in);border-radius:12px;padding:10px 12px;min-width:0}.rsg small{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}.rsg b{font-size:17px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rsg i{display:block;font-style:normal;font-size:11px;color:var(--mut);margin-top:2px}.rsg .w2{grid-column:1/-1}#pdtab{flex-wrap:wrap;gap:6px}#pdtab button{flex:1 1 0;padding:8px 2px;font-size:13px}#pdtab [data-pm=X]{flex-basis:100%}.pdmb{width:100%;margin-top:10px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:none;color:var(--hd);font-size:14px;font-weight:700}</style>
 <script>
 /* v92 · Aparência: aplica antes de desenhar a tela, sem piscar */
 var AP_T={verde:["Verde","#00a88f","#00907a","#00b398","#00866f","#d4f3ec","#0f3a33","#00695a","#7ff0dc"],azul:["Azul","#1a73e8","#1559b8","#2b84f0","#1557b0","#dce9fd","#13294d","#0d47a1","#9cc3ff"],roxo:["Roxo","#7c4dff","#5f35d6","#8c63ff","#5a32c9","#ebe3ff","#2a1f4d","#4a23a8","#c7b4ff"],laranja:["Laranja","#ef6c00","#c25400","#f7841e","#c25400","#ffe9d6","#3d2614","#9a4300","#ffbf8a"],dourado:["Dourado","#b8860b","#8f6a08","#c99a1e","#93700a","#f6ecd0","#3a3016","#6e5205","#f0d58a"],grafite:["Grafite","#455a64","#2f3f46","#56707c","#2f3f46","#e1e7ea","#232b30","#263238","#b9cad2"]};
@@ -494,19 +494,24 @@ try{new MutationObserver(function(){
 <div class="st" id="lancc"><div class="fchips" id="filc"></div><select id="fil" class="fsel" style="display:none"></select><div class="sec" id="lista"></div></div>
 </div>
 <div id="p2" style="display:none">
-  <div class="st" id="apres"><h3>📅 A pagar</h3><div id="aptx"></div></div>
-  <div class="st" id="pdcard"><h3>📊 Painel do dia</h3>
-    <div class="tg" id="pdtab"><button data-pm="L" class="on">Lucro</button><button data-pm="R">Receitas</button><button data-pm="D">Despesas</button><button data-pm="K">Km</button><button data-pm="C">Corridas</button></div>
+  <div id="rsnav"><button data-rs="mes"><i>📅</i>Mês</button><button data-rs="graf"><i>📊</i>Gráficos</button><button data-rs="desp"><i>🧾</i>Despesas</button><button data-rs="pg"><i>✅</i>Pagas</button><button data-rs="cmp"><i>📈</i>Comparação</button><button data-rs="fuel"><i>⛽</i>Combustível</button><button data-rs="ap"><i>💳</i>A pagar</button></div>
+  <div class="st" id="rsmes" data-mod="mes"><h3>📅 Resumo do mês</h3><div id="rsgrid"></div></div>
+  <div class="st" id="pdcard" data-mod="graf"><h3>📊 Gráficos</h3>
+    <div class="tg" id="pdtab"><button data-pm="L" class="on">Lucro</button><button data-pm="R">Receitas</button><button data-pm="D">Despesas</button><button data-pm="K">Km</button><button data-pm="C">Corridas</button><button data-pm="X">Receitas x Despesas</button></div>
+    <div id="pdday">
     <div id="pdchart" style="overflow-x:auto;padding-bottom:4px"></div>
     <div id="pdleg" style="font-size:11px;color:var(--mut);margin-top:4px;line-height:1.4"></div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px"><button id="pdant" class="pdn">‹</button><b id="pddt" style="text-transform:capitalize;text-align:center"></b><button id="pdprox" class="pdn">›</button></div>
-    <div id="pdkpi"></div><div id="pdrec"></div><div id="pddes"></div></div>
-  <div class="st"><h3>Receitas x Despesas</h3><div class="tg"><button id="gd" class="on">Por dia</button><button id="gs">Por semana</button></div><div id="graf"></div><div id="gmax" style="font-size:11px;color:var(--mut);margin-top:6px"></div></div>
-  <div class="st"><h3>Despesas por categoria</h3><div id="cats"></div></div>
-  <div class="st"><h3>Detalhes</h3><div id="det"></div></div>
-  <div class="st"><h3>📈 Comparação com o mês anterior</h3><div id="cmpres"></div></div>
-  <div class="st"><h3>⛽ Consumo de combustível</h3><div id="fuelres"></div></div>
+    <div id="pdmini"></div><button type="button" id="pdmaisb" class="pdmb">Ver detalhes do dia ▾</button><div id="pdmais" hidden><div id="pdkpi"></div><div id="pdrec"></div><div id="pddes"></div></div></div>
+    <div id="pdx" hidden><div class="tg"><button id="gd" class="on">Por dia</button><button id="gs">Por semana</button></div><div id="graf"></div><div id="gmax" style="font-size:11px;color:var(--mut);margin-top:6px"></div></div></div>
   
+  <div class="st" data-mod="desp"><h3>🧾 Despesas por categoria</h3><div id="cats"></div></div>
+  <div class="st" id="pgcard" data-mod="pg"><h3>✅ Já pagas no mês</h3><div id="pagas"></div></div>
+  <div class="st" id="detcard" data-mod="mes"><h3>🚗 Números das corridas</h3><div id="det"></div></div>
+  <div class="st" id="cmpcard" data-mod="cmp"><h3>📈 Comparação com o mês anterior</h3><div id="cmpres"></div></div>
+  <div class="st" id="fuelcard" data-mod="fuel"><h3>⛽ Consumo de combustível</h3><div id="fuelres"></div></div>
+  
+  <div class="st" id="apres" data-mod="ap"><h3>💳 A pagar</h3><div id="aptx"></div></div>
 </div>
 <div id="p3" style="display:none">
   <div class="st"><h3>Metas de lucro</h3>
@@ -617,7 +622,7 @@ try{new MutationObserver(function(){
   <div class="st"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 05/12/2026 · v112</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 06/12/2026 · v113</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -1989,7 +1994,7 @@ function renderPd(){
     if(hm.slice(0,7)===m)pdDia=hm;
     else{var u=null;arr.forEach(function(x){if(x.r||x.s)u=x.d});pdDia=u||arr[0].d}
   }
-  Array.prototype.forEach.call(document.querySelectorAll("#pdtab button"),function(b){b.className=b.getAttribute("data-pm")===pdM?"on":""});
+  Array.prototype.forEach.call(document.querySelectorAll("#pdtab button"),function(b){b.className=b.getAttribute("data-pm")===(window.pdX?"X":pdM)?"on":""});
   var box=$("pdchart");box.innerHTML=pdChart(arr,pdM,pdM==="R"?goalR:goal);
   var iSel=+pdDia.slice(8,10)-1;try{box.scrollLeft=Math.max(0,8+iSel*30-box.clientWidth/2+15)}catch(e){}
   var tr=0,ts=0,tk=0,mel=null;
@@ -2001,7 +2006,7 @@ function renderPd(){
   var k=kv("Receitas",brl(x.r),"ok")+kv("Despesas",brl(x.s),"bad")+kv("Lucro do dia",brl(x.l),x.l>=0?"ok":"bad")+kv("Km rodados",x.k.toLocaleString("pt-BR")+" km")+kv("Horas trabalhadas",x.h>0?x.h.toLocaleString("pt-BR")+" h":"-")+turnoKV(pdDia)+kv("Lucro por km",x.k>0?brl(x.l/x.k):"-")+kv("Ganho por hora",x.h>0?brl(x.r/x.h):"-")+kv("Corridas",x.c>0?String(x.c):"-")+kv("Ganho por corrida",x.c>0?brl(x.r/x.c):"-")+kv("Lucro por corrida",x.c>0?brl(x.l/x.c):"-");
   var cdd=custoDiaDet(pdDia);if(cdd.has)k+=kv("Custos: previsto × lançado",brl(cdd.vp)+" × "+brl(cdd.vl))+difKV("Diferença nos custos",cdd);
   var md=metaDiaD(pdDia);if(md.total>0)k+=kv("Sua meta (base)",brl(md.base))+kv("+ Custos do dia",brl(md.cd))+kv("+ Anuais e reservas",brl(md.ar))+kv("= Meta do dia",brl(md.total),"ok")+(x.r>=md.total-0.004?kv("Receitas vs meta","✅ Meta batida (+ "+brl(x.r-md.total)+")","ok"):kv("Falta para a meta",brl(md.total-x.r),"bad"));
-  $("pdkpi").innerHTML=k;
+  $("pdkpi").innerHTML=k;$("pdmini").innerHTML='<div class="rsg" style="margin-top:4px"><div><small>Receitas</small><b class="ok">'+brl(x.r)+'</b></div><div><small>Despesas</small><b class="bad">'+brl(x.s)+'</b></div><div><small>Lucro do dia</small><b class="'+(x.l>=0?'ok':'bad')+'">'+brl(x.l)+'</b></div><div><small>Km · Corridas</small><b>'+fmtN(x.k)+' km · '+(x.c||0)+'</b></div></div>';
   var pr={},pd={};
   dC().forEach(function(e){if(e.data!==pdDia)return;if(isR(e.tipo))pr[e.tipo]=(pr[e.tipo]||0)+e.valor;else pd[e.tipo]=(pd[e.tipo]||0)+e.valor});
   function grp(o,tot,cor,tit){
@@ -2062,9 +2067,10 @@ function compLegenda(c){
 }
 function compHtml(c){
   if(!c)return '<div style="font-size:13px;color:var(--mut)">Escolha um mês que já começou.</div>';
-  var h='<div class="cmp"><span class="h">Indicador</span><span class="h v">'+mAb(c.m)+'</span><span class="h v">'+mAb(c.pm)+'</span><span class="h x">Var.</span><span class="sep"></span>';
+  var hA=c.parc?"1–"+c.dd+" "+mAb(c.m).split("/")[0]:mAb(c.m),hB=c.parc?"1–"+c.ddB+" "+mAb(c.pm).split("/")[0]:mAb(c.pm);
+  var h=(c.parc?'<div style="font-size:13px;color:var(--mut);margin:-4px 0 10px;line-height:1.4">📅 Mesmo período: <b style="color:var(--tx)">dia 1 ao dia '+c.dd+'</b> de cada mês. No fim do mês, a comparação passa a ser do mês inteiro.</div>':'')+'<div class="cmp"><span class="h">Indicador</span><span class="h v">'+hA+'</span><span class="h v">'+hB+'</span><span class="h x">Var.</span><span class="sep"></span>';
   compRows(c).forEach(function(r){var v=compVar(r.a,r.b,r.bom);h+='<span>'+r.t+'</span><span class="v">'+compFmt(r.a,r.f)+'</span><span class="v" style="color:var(--mut)">'+compFmt(r.b,r.f)+'</span><span class="x" style="color:'+(v.k==="ok"?"var(--ok)":v.k==="bad"?"var(--bad)":"var(--mut)")+'">'+v.t+'</span>'});
-  h+='</div><div style="font-size:11px;color:var(--mut);margin-top:8px;line-height:1.4">'+compLegenda(c)+' Verde é melhora, vermelho é piora.</div>';
+  h+='</div><div style="font-size:11px;color:var(--mut);margin-top:8px;line-height:1.4">'+(c.parc?(c.BF?mesTxt(c.pm).replace(/ de \d+$/,"").replace(/^./,function(x){return x.toUpperCase()})+" inteiro: receitas "+brl(c.BF.r)+", lucro "+brl(c.BF.l)+".":""):compLegenda(c))+' Verde é melhora, vermelho é piora.</div>';
   return h;
 }
 function gcMeses(ini,fim){
@@ -2804,17 +2810,24 @@ function render(){
     ch+='<div class="bar"><div class="l"><span>'+info(c)[2]+' '+esc(c)+'</span><span>'+brl(cats[c])+' · '+pc.toFixed(0)+'%</span></div><div class="b"><i style="width:'+pc+'%"></i></div></div>';
   });
   var pgm={},pgmT=0;pagasW(m+"-01",m+"-31",W).forEach(function(x){var kk=x.n+"|"+x.o;pgm[kk]=pgm[kk]||{n:x.n,o:x.o,ic:x.ic,v:0};pgm[kk].v+=x.v;pgmT+=x.v});
-  $("cats").innerHTML=(ch||'<div class="vazio">Sem despesas lançadas no mês.</div>')+(pgmT>0?'<div style="font-size:13px;font-weight:800;margin:14px 0 4px">✅ Contas pagas e manutenção (fora do lucro)</div>'+pagHtml(pgm,pgmT):"");
-  $("det").innerHTML='<div style="font-size:12px;color:var(--mut);margin-bottom:4px">🚗 Números das corridas (carteira Corridas)</div>'+
+  $("cats").innerHTML=ch||'<div class="vazio">Sem despesas lançadas no mês.</div>';$("pagas").innerHTML=pgmT>0?'<div style="font-size:12px;color:var(--mut);margin-bottom:6px">Contas de casa, custos mensais, aluguel, manutenção e caixas pagos neste mês (fora do lucro).</div>'+pagHtml(pgm,pgmT):'<div class="vazio">Nenhuma conta paga neste mês.</div>';
+  $("det").innerHTML='<div style="font-size:12px;color:var(--mut);margin-bottom:4px">Só a carteira Corridas</div>'+
     allRec().filter(function(x){return x[0]!=="salario"}).map(function(x){return '<div class="kv"><span>'+esc(x[1])+'</span><b>'+brl(q.por[x[0]]||0)+'</b></div>'}).join("")+
     '<div class="kv"><span>Km rodados</span><b>'+q.k.toLocaleString("pt-BR")+' km</b></div>'+
     '<div class="kv"><span>Lucro por km</span><b>'+(q.k>0?brl((q.r-q.s)/q.k):"-")+'</b></div>'+
     '<div class="kv"><span>Horas trabalhadas</span><b>'+(q.hs>0?q.hs.toLocaleString("pt-BR")+' h':"-")+'</b></div>'+
     '<div class="kv"><span>Ganho por hora</span><b>'+(q.hs>0?brl(q.r/q.hs):"-")+'</b></div>'+
     '<div class="kv"><span>Lucro por hora</span><b>'+(q.hs>0?brl((q.r-q.s)/q.hs):"-")+'</b></div>'+
-    '<div class="kv"><span>Corridas</span><b>'+(q.nc>0?q.nc:"-")+'</b></div><div class="kv"><span>Ganho por corrida</span><b>'+(q.nc>0?brl(q.r/q.nc):"-")+'</b></div>'+(function(){var cmd=custoMesDif(m),dx=cmd.has?difKV("Custos diários: previsto − lançado",cmd):'';var mm=metaMesM(m);if(!(mm.total>0))return dx;var f=mm.total-recMesMeta(m);return dx+'<div class="kv"><span>Meta do mês</span><b>'+brl(mm.total)+'</b></div><div class="kv"><span>'+(f>0.004?'Falta para a meta':'Meta batida (acima)')+'</span><b class="'+(f>0.004?'bad':'ok')+'">'+brl(Math.abs(f))+'</b></div>'})();
-  $("det").innerHTML+=kv("Contas pagas e manutenção"+(W==="T"?"":" ("+esc(cwNome(W))+")"),brl(cm),"bad")+(trn?kv("↔️ Transferências e recebimentos",(trn>0?"+ ":"− ")+brl(Math.abs(trn))):"")+(W==="T"?cwList().map(function(w){var sv=saldoW(m+"-01",m+"-31",w.id);return kv("Saldo após contas · "+w.ic+" "+esc(w.n),brl(sv),sv>=0?"ok":"bad")}).join(""):kv("Saldo após contas ("+esc(cwNome(W))+")",brl(s-cm+trn),(s-cm+trn)>=0?"ok":"bad"));
-  $("cmpres").innerHTML=compHtml(compMes(m));
+    '<div class="kv"><span>Corridas</span><b>'+(q.nc>0?q.nc:"-")+'</b></div><div class="kv"><span>Ganho por corrida</span><b>'+(q.nc>0?brl(q.r/q.nc):"-")+'</b></div>'+(function(){var cmd=custoMesDif(m),dx=cmd.has?difKV("Custos diários: previsto − lançado",cmd):'';return dx})();
+  (function(){var oc=svOc(),B=function(v){return oc?"R$ ••••":brl(v)},t=function(l,v,cl,sub,w2){return '<div'+(w2?' class="w2"':'')+'><small>'+l+'</small><b class="'+(cl||"")+'">'+v+'</b>'+(sub?'<i>'+sub+'</i>':'')+'</div>'},g="",wn=W==="T"?"":" · "+esc(cwNome(W));
+    g+=t("Receitas"+wn,B(r),"ok")+t("Despesas"+wn,B(d),"bad")+t("Lucro"+wn,B(s),s>=0?"ok":"bad","receitas − despesas");
+    var mm=metaMesM(m);if(mm.total>0){var rm=recMesMeta(m),f=mm.total-rm,pc=Math.round(rm/mm.total*100);g+=t("Meta do mês",pc+"%",f>0.004?"":"ok",f>0.004?"falta "+B(f)+" de "+B(mm.total):"batida · "+B(-f)+" acima")}else g+=t("Meta do mês","-","","defina em Metas");
+    g+=t("Contas pagas e manutenção"+wn,B(cm),"bad","fora do lucro",true);
+    if(trn)g+=t("↔️ Transferências e recebimentos",(trn>0?"+ ":"− ")+B(Math.abs(trn)),"","",true);
+    if(W==="T")cwList().forEach(function(w){var sv=saldoW(m+"-01",m+"-31",w.id);g+=t("Saldo após contas · "+w.ic+" "+esc(w.n),B(sv),sv>=0?"ok":"bad")});else{var sv2=s-cm+trn;g+=t("Saldo após contas"+wn,B(sv2),sv2>=0?"ok":"bad","","",true)}
+    $("rsgrid").innerHTML='<div class="rsg">'+g+'</div>'})();
+  (function(){var c0=compMes(m),h0="";if(c0&&c0.parc){var md=window.cmpModo||"p";h0='<div class="tg" id="cmptg" style="margin-bottom:10px"><button data-cm="p" class="'+(md==="p"?"on":"")+'">Mesmo período (1–'+c0.dd+')</button><button data-cm="c" class="'+(md==="c"?"on":"")+'">Meses completos</button></div>';if(md==="c")c0=compMes(c0.pm)}
+  $("cmpres").innerHTML=h0+compHtml(c0);var tg=$("cmptg");if(tg)tg.onclick=function(ev){var b=ev.target.closest("[data-cm]");if(!b)return;window.cmpModo=b.getAttribute("data-cm");render()}})();
   metasUI(q.r-q.s,m,q.r);
   (function(){
     var hdr=document.querySelector("header"),pm=semPctMes(m),si=pm===null?null:semInfo(pm);
@@ -3211,7 +3224,7 @@ $("nmenu").onclick=gavAbre;$("menufab").onclick=gavAbre;
 $("gav").onclick=function(e){if(e.target===$("gav")){gavFecha();return}var b=e.target.closest("[data-g]");if(b){gavFecha();aba(+b.getAttribute("data-g"))}};
 $("menucard").onclick=function(e){var b=e.target.closest("[data-mm]");if(!b)return;menuModo=b.getAttribute("data-mm");try{localStorage.setItem("motorista_menu",menuModo)}catch(x){}aplicaMenu();toast("🧭 Menu: "+b.querySelector("b").textContent.replace(" (recomendado)",""))};
 $("mmes").oninput=$("mdias").oninput=metaUI;
-$("pdtab").onclick=function(e){var b=e.target.closest("[data-pm]");if(!b)return;pdM=b.getAttribute("data-pm");renderPd()};
+$("pdtab").onclick=function(e){var b=e.target.closest("[data-pm]");if(!b)return;var x=b.getAttribute("data-pm")==="X";window.pdX=x;$("pdday").hidden=x;$("pdx").hidden=!x;if(x){Array.prototype.forEach.call(document.querySelectorAll("#pdtab button"),function(y){y.className=y===b?"on":""});return}pdM=b.getAttribute("data-pm");renderPd()};
 $("pdchart").onclick=function(e){var r=e.target.closest("[data-pd]");if(!r)return;pdDia=r.getAttribute("data-pd");diaSel=pdDia;render()};
 $("diaant").onclick=function(){moveDia(-1)};$("diaprox").onclick=function(){moveDia(1)};
 $("diahoje").onclick=function(){diaSel=hoje();cur=new Date(+diaSel.slice(0,4),+diaSel.slice(5,7)-1,1);render()};
@@ -4279,8 +4292,8 @@ function renderAP(){
   var hh='<div style="font-size:12px;color:var(--mut);line-height:1.4;margin-bottom:6px">Contas de casa, custos mensais, aluguel do veículo e fatura do cartão ainda não pagos. Toque numa linha para ir aonde se paga.</div>';
   hh+='<div style="font-size:13px;font-weight:800;margin:10px 0 2px">Até o fim do mês ('+fmtBR(fm).slice(0,5)+')</div>';
   hh+=Lm.length?Lm.map(apLinha).join("")+kv("Total até o fim do mês",brl(tm),"bad")+apPorCw(Lm,hm,fm):'<div style="font-size:13px;color:var(--mut)">Nada a pagar até o fim do mês.</div>';
-  hh+='<div style="font-size:13px;font-weight:800;margin:14px 0 2px">Próximos 30 dias (até '+fmtBR(f30).slice(0,5)+')</div>';
-  hh+=L30.length?L30.map(apLinha).join("")+kv("Total nos próximos 30 dias",brl(t30),"bad"):'<div style="font-size:13px;color:var(--mut)">Nada a pagar nos próximos 30 dias.</div>';
+  var Lx=L30.filter(function(x){return x.d&&x.d>fm});
+  if(Lx.length)hh+='<div style="font-size:13px;font-weight:800;margin:14px 0 2px">Depois, até '+fmtBR(f30).slice(0,5)+' (próximos 30 dias)</div>'+Lx.map(apLinha).join("")+kv("Total nos próximos 30 dias",brl(t30),"bad");
   r.innerHTML=hh;
 }
 /* v100 · aluguel atrasado: pagar direto pelo aviso, Resumo, Agenda e Início (a lista do aluguel não muda) */
@@ -4293,7 +4306,12 @@ function apVai(o){
   if(o==="cartao"){aba(7);try{$("cc7").scrollIntoView({block:"start"})}catch(x){}return}
   aba(8);gcSet("M");if(o==="alug")try{$("alcard").scrollIntoView({block:"start"})}catch(x){}
 }
-$("apini").onclick=function(){aba(2);try{$("apres").scrollIntoView({block:"start"})}catch(x){}};
+var rsMod="mes";
+function rsSel(k){rsMod=k||"mes";Array.prototype.forEach.call(document.querySelectorAll("#p2 [data-mod]"),function(c){c.style.display=c.getAttribute("data-mod")===rsMod?"":"none"});Array.prototype.forEach.call(document.querySelectorAll("#rsnav [data-rs]"),function(b){b.className=b.getAttribute("data-rs")===rsMod?"on":""})}
+rsSel("mes");
+$("rsnav").onclick=function(ev){var b=ev.target.closest("[data-rs]");if(!b)return;rsSel(b.getAttribute("data-rs"));try{var y=$("rsnav").getBoundingClientRect().top+window.scrollY-90;if(window.scrollY>y)window.scrollTo({top:y})}catch(x){}};
+$("pdmaisb").onclick=function(){var m0=$("pdmais"),ab=m0.hidden;m0.hidden=!ab;this.textContent=ab?"Ocultar detalhes do dia ▴":"Ver detalhes do dia ▾"};
+$("apini").onclick=function(){aba(2);rsSel("ap");try{$("rsnav").scrollIntoView({block:"start"})}catch(x){}};
 $("aptx").onclick=function(e){var b=e.target.closest("[data-apo]");if(b)apPagar(b.getAttribute("data-apo"),b.getAttribute("data-apd"))};
 function alertasMensais(){
   var out=[],h=hoje(),hm=h.slice(0,7),dm=diasDoMes(hm),hd=+h.slice(8,10);
@@ -4768,7 +4786,7 @@ function renderFilc(){
 }
 $("filc").onclick=function(ev){var b=ev.target.closest("[data-fc]");if(!b)return;var v=b.getAttribute("data-fc");if(v==="__mais"){var s0=$("fil");s0.style.display="block";try{s0.focus();if(s0.showPicker)s0.showPicker()}catch(e){}return}fil=v;$("fil").style.display="none";render()};
 $("fil").addEventListener("change",function(){this.style.display="none"});
-$("mesdet").onclick=function(){aba(2);setTimeout(function(){try{$("det").scrollIntoView({block:"start"})}catch(x){}},50)};
+$("mesdet").onclick=function(){aba(2);rsSel("mes");setTimeout(function(){try{$("det").scrollIntoView({block:"start"})}catch(x){}},50)};
 $("mesc").onclick=$("avbar").onclick=function(ev){var b=ev.target.closest("[data-go],[data-ap],[data-cx]");if(!b)return;if(b.hasAttribute("data-cx")){aba(8);gcSet("R");cxTab("C");return}var ap=b.getAttribute("data-estilo");if(ap){apVai(ap);return}aba(+b.getAttribute("data-go"))};
 $("turnoBox").addEventListener("click",function(ev){if(!ev.target.closest("[data-ab]"))return;abrir();try{$("td").click();cat="Abastecimento";chips();if(typeof updDel==="function")updDel()}catch(x){}});
 

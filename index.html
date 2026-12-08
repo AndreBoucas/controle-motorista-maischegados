@@ -640,7 +640,7 @@ try{new MutationObserver(function(){
   <div class="st" data-ajm="bk"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 06/12/2026 · v114</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 07/12/2026 · v115</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" data-ajm="sob" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -1018,15 +1018,17 @@ try{new MutationObserver(function(){
 </div></div>
 <div id="ov24" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;align-items:flex-end;justify-content:center"><div style="background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto">
   <b id="rkt" style="font-size:17px"></b>
-  <div id="rkcfg"><div class="two2" style="margin-top:8px"><div><label for="rkv">Valor por km (R$)</label><input id="rkv" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Ex: 0,10"></div><div><label for="rkini">Começa em</label><input id="rkini" type="date"></div></div>
-    <div style="font-size:12px;color:var(--mut);background:var(--in);border-radius:10px;padding:10px;margin-top:6px;line-height:1.4">💡 Referência: óleo + filtros, pneus, pastilhas e revisões costumam dar entre R$ 0,08 e R$ 0,15 por km em carros populares. Ajuste para o seu carro.</div>
-    <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px;color:var(--tx)"><input type="checkbox" id="rkemb" checked style="width:22px;height:22px"> Entra na meta do dia</label></div>
-  <div id="rkmov"><div class="two2" style="margin-top:8px"><div><label for="rkval">Valor (R$)</label><input id="rkval" type="number" inputmode="decimal" step="0.01" min="0"></div><div><label for="rkd">Data</label><input id="rkd" type="date"></div></div>
-    <div id="rkdescw"><label for="rkdesc">Onde foi usado</label><input id="rkdesc" maxlength="40" placeholder="Ex: Troca de óleo"><div class="chips" id="rkman" style="justify-content:flex-start;margin-top:6px"></div></div></div>
+  <div class="chips" id="rkmc" style="justify-content:flex-start;margin-top:8px"><button type="button" class="chip" data-rkm2="odo">Odômetro inicial × final</button><button type="button" class="chip" data-rkm2="trip">Km rodados (Trip)</button></div>
+  <div id="rkodo" class="two2" style="margin-top:6px"><div><label for="rko1">Odômetro inicial</label><input id="rko1" type="number" inputmode="numeric" min="0"></div><div><label for="rko2">Odômetro final</label><input id="rko2" type="number" inputmode="numeric" min="0"></div></div>
+  <div id="rktrip" style="display:none;margin-top:6px"><label for="rkkt">Km rodados no período (Trip)</label><input id="rkkt" type="number" inputmode="decimal" min="0"><div style="font-size:12px;color:var(--mut);margin-top:4px">💡 Zere o parcial (Trip) no dia em que começa cada período.</div></div>
+  <div id="rkref" style="font-size:12px;color:var(--mut);margin-top:4px"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;background:var(--in);border-radius:12px;padding:12px;margin-top:10px"><span style="font-size:14px">Separar</span><b class="bad" id="rktot" style="font-size:20px"></b></div>
+  <label for="rkbk" style="display:block;margin-top:10px">🏦 Em qual banco está guardado?</label><input id="rkbk" maxlength="30" placeholder="Ex: Nubank, Caixa, poupança" list="rkbkl"><datalist id="rkbkl"></datalist>
+  <div style="font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4">É só controle: o valor não sai do saldo da carteira.</div>
   <div id="rkerr" style="font-size:12px;color:var(--bad);margin-top:6px;min-height:1em"></div>
-  <button class="pb" id="rkok">Salvar</button>
-  <button id="rkdel" style="display:none;width:100%;margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--in);color:var(--bad);font-size:15px;font-weight:700">Desligar a reserva por km</button>
-  <button id="rkx" style="width:100%;margin-top:6px;padding:10px;border:0;background:none;color:var(--mut);font-size:15px">Cancelar</button>
+  <button class="pb" id="rkok">Confirmar que separei</button>
+  <button id="rkun" style="display:none;width:100%;margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--in);color:var(--tx);font-size:15px;font-weight:700">↩️ Desfazer</button>
+  <button id="rkx" style="width:100%;margin-top:6px;padding:10px;border:0;background:none;color:var(--mut);font-size:15px">Agora não</button>
 </div></div>
 <div id="ov25" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:12;align-items:flex-end;justify-content:center"><div style="background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))">
   <b id="acst" style="font-size:17px"></b>
@@ -1386,7 +1388,7 @@ function fcbSet(v){
 }
 function somaDias(d,n){var p=String(d).split("-"),x=new Date(+p[0],+p[1]-1,+p[2]+n);return x.getFullYear()+"-"+p2(x.getMonth()+1)+"-"+p2(x.getDate())}
 var FEQ={etanol:0.7,gasolina:1,gnv:1.15,eletrico:0.55,"":1},fuelR={};
-var altk={on:0,dias:10,ini:"",modo:"trip",hist:[],pg:{}},rkm={on:0,v:0,ini:"",emb:true,sep:[],uso:[]};
+var altk={on:0,dias:10,ini:"",modo:"trip",hist:[],pg:{}},rkm={on:0,v:0,ini:"",dias:10,modo:"odo",o0:0,emb:true,sep:[],uso:[],pg:{}};
 function frLimpa(o){var r={};if(o&&typeof o==="object")["etanol","gasolina","gnv","eletrico"].forEach(function(k){var v=parseFloat(o[k]);if(v>0&&v<200)r[k]=Math.round(v*10)/10});return r}
 function fuelK(e){return FUEL[e.cb]?e.cb:""}
 function fuelParadas(){
@@ -2199,7 +2201,7 @@ function gcCalc(ini,fim){
   return o;
 }
 function gcPeriodo(g){return g.ms.length?(g.ms.length===1?mesTxt(g.ms[0]):mesTxt(g.ms[0])+" a "+mesTxt(g.ms[g.ms.length-1])):""}
-function renderGC(){try{$("rkmtx").innerHTML=rkmHtml()}catch(x){}
+function renderGC(){try{var _rx=$("rkmtx"),_ae=document.activeElement;if(!(_rx.contains(_ae)&&_ae.tagName!=="BUTTON"))_rx.innerHTML=rkmHtml()}catch(x){}
   var pr=rPeriodo(),g=gcCalc(pr[0],pr[1]),h="";
   function sub(t){return '<div style="font-size:13px;font-weight:800;margin:14px 0 4px">'+t+'</div>'}
   function vz(t){return '<div style="font-size:13px;color:var(--mut)">'+t+'</div>'}
@@ -2497,7 +2499,7 @@ function metasUI(s,m,rec){
   }
   var al=[];
   manut.forEach(function(x){var r=restam(x);if(r<=300)al.push('🔧 '+esc(x.nome)+': '+(r>0?'faltam '+Math.round(r)+' km':'atrasada '+Math.round(-r)+' km'))});
-  alertasContas().forEach(function(t){al.push(t)});alAlertas().forEach(function(t){al.push(t)});cartaoAlertas().forEach(function(t){al.push(t)});alertasMensais().forEach(function(t){al.push(t)});try{cxAlertas().forEach(function(t){al.push(t)})}catch(x){}
+  alertasContas().forEach(function(t){al.push(t)});rkAlertas().forEach(function(t){al.push(t)});alAlertas().forEach(function(t){al.push(t)});cartaoAlertas().forEach(function(t){al.push(t)});alertasMensais().forEach(function(t){al.push(t)});try{cxAlertas().forEach(function(t){al.push(t)})}catch(x){}
   var dbk=typeof diasBackup==="function"?diasBackup():0;if(typeof diasBackup==="function"&&dados.length>=5&&(dbk===null||dbk>=30)&&(typeof arqEst==="undefined"||arqEst!=="ok"))al.push('💾 Fazer backup'+(dbk===null?'':' · último há '+dbk+' dias'));
   var ch=al.map(function(t){var g=/^🔧/.test(t)?'data-go="4"':/^💾/.test(t)?'data-go="5"':/^🗓/.test(t)?'data-ap="mensal"':/^🪙/.test(t)?'data-cx="1"':/^🚗/.test(t)?'data-ap="alug"':/^💳/.test(t)?'data-ap="cartao"':'data-ap="casa"';return '<button type="button" class="avc" '+g+'>'+t+'</button>'});
   try{cobItens(addDias(hoje(),3)).forEach(function(x){ch.push('<button type="button" class="avc" data-go="9">🤝 Cobrar '+esc(x.n)+' · '+brl(x.v)+'</button>')})}catch(x){}
@@ -2879,7 +2881,7 @@ function moveDia(n){
   render();
 }
 function render(){
-  ajustaDia();try{$("rkmtx").innerHTML=rkmHtml()}catch(x){}
+  ajustaDia();try{var _rx=$("rkmtx"),_ae=document.activeElement;if(!(_rx.contains(_ae)&&_ae.tagName!=="BUTTON"))_rx.innerHTML=rkmHtml()}catch(x){}
   try{alAuto()}catch(e){}
   try{cxAuto()}catch(e){}
   fuelInfo=fuelCalc().map;
@@ -4267,21 +4269,48 @@ function ktUI(){
 }
 function ktKmCalc(){if(kts.m==="trip"){var v=parseFloat($("ktkt").value);if(v>=0)$("ktkm").value=v}else{var a=parseFloat($("kto1").value),b=parseFloat($("kto2").value);if(b>a)$("ktkm").value=Math.round((b-a)*10)/10}$("kttot").textContent=brl(ktTot())}
 var rks=null;
-function rkmLimpa(o){o=o&&typeof o==="object"?o:{};var d=/^\d{4}-\d{2}-\d{2}$/,f=function(a,ds){return (Array.isArray(a)?a:[]).filter(function(x){return x&&d.test(x.d||"")&&+x.v>0}).map(function(x){var r={id:+x.id||Date.now()+Math.random(),d:x.d,v:Math.round(+x.v*100)/100};if(ds)r.desc=String(x.desc||"").slice(0,40);return r})};
-  return {on:o.on?1:0,v:Math.max(0,+o.v||0),ini:d.test(o.ini||"")?o.ini:"",emb:o.emb!==false,sep:f(o.sep),uso:f(o.uso,1)}}
+function rkmLimpa(o){o=o&&typeof o==="object"?o:{};var d=/^\d{4}-\d{2}-\d{2}$/,f=function(a,ds){return (Array.isArray(a)?a:[]).filter(function(x){return x&&d.test(x.d||"")&&+x.v>0}).map(function(x){var r={id:+x.id||Date.now()+Math.random(),d:x.d,v:Math.round(+x.v*100)/100};if(ds)r.desc=String(x.desc||"").slice(0,40);return r})},r={on:o.on?1:0,v:Math.max(0,+o.v||0),ini:d.test(o.ini||"")?o.ini:"",dias:Math.min(60,Math.max(1,Math.round(+o.dias||10))),modo:o.modo==="trip"?"trip":"odo",o0:Math.max(0,+o.o0||0),emb:o.emb!==false,sep:f(o.sep),uso:f(o.uso,1),pg:{}};
+  Object.keys(o.pg||{}).forEach(function(k){var x=o.pg[k];if(d.test(k)&&x&&d.test(x.d||""))r.pg[k]={d:x.d,km:Math.max(0,+x.km||0),vk:Math.max(0,+x.vk||0),v:Math.max(0,+x.v||0),o1:Math.max(0,+x.o1||0),o2:Math.max(0,+x.o2||0),m:x.m==="trip"?"trip":"odo",bk:String(x.bk||"").slice(0,30)}});r.bk=String(o.bk||"").slice(0,30);return r}
 function rkmDiaMeta(){if(!rkm.on||!rkm.emb||!(rkm.v>0))return 0;var h=hoje(),a=somaDias(h,-30),km=0,ds={};dados.forEach(function(e){if(isR(e.tipo)&&e.data>=a&&e.data<h){km+=+e.km||0;ds[e.data]=1}});var n=Object.keys(ds).length;return n?km/n*rkm.v:0}
+function rkCiclos(ate){var o=[];if(!rkm.ini)return o;var a=rkm.ini,n=0;while(a<=ate&&n<500){o.push({a:a,b:somaDias(a,rkm.dias-1),sep:somaDias(a,rkm.dias)});a=somaDias(a,rkm.dias);n++}return o}
+function rkTotal(){var t=0;Object.keys(rkm.pg).forEach(function(k){t+=rkm.pg[k].v});rkm.sep.forEach(function(x){t+=x.v});rkm.uso.forEach(function(x){t-=x.v});return Math.round(t*100)/100}
+function rkPend(){var h=hoje();return rkCiclos(h).filter(function(c){return c.sep<=h&&!rkm.pg[c.a]})}
+function rkO1(c){var ant=rkCiclos(c.a).filter(function(q){return q.b<c.a&&rkm.pg[q.a]&&rkm.pg[q.a].o2>0}).pop();return ant?rkm.pg[ant.a].o2:(c.a===rkm.ini?rkm.o0:0)}
+function rkAlertas(){var out=[];if(!rkm.on||!(rkm.v>0))return out;var h=hoje();rkCiclos(somaDias(h,1)).forEach(function(c){if(rkm.pg[c.a])return;var dd=Math.round((dIso(c.sep)-dIso(h))/86400000);if(dd>1||dd<-60)return;var km=ktKm(c.a,c.b<h?c.b:h);out.push('🔧 Reserva por km ('+fmtBR(c.a).slice(0,5)+' a '+fmtBR(c.b).slice(0,5)+', ≈ '+brl(km*rkm.v)+'): '+(dd<0?'separar desde '+fmtBR(c.sep).slice(0,5):dd===0?'separar hoje':'separar amanhã'))});return out}
+function rkForm(){var h=hoje();return '<div style="font-size:12px;color:var(--mut);line-height:1.45;margin-bottom:6px">Para quem tem carro próprio. O app monta o plano com as datas e calcula quanto separar pelos km rodados em cada período.</div>'+
+  '<div class="two2"><div><label for="rkini">Começa em</label><input id="rkini" type="date" value="'+(rkm.ini||h)+'"></div><div><label for="rkdias">Juntar a cada</label><select id="rkdias" class="fsel" style="width:100%">'+[7,10,15,30].map(function(n){return '<option value="'+n+'"'+((rkm.dias||10)===n?' selected':'')+'>'+n+' dias</option>'}).join("")+'</select></div></div>'+
+  '<div class="two2"><div><label for="rkv">Valor por km (R$)</label><input id="rkv" type="number" inputmode="decimal" step="0.01" min="0" value="'+(rkm.v||"")+'" placeholder="Ex: 0,10"></div><div><label for="rkmd">Km do período por</label><select id="rkmd" class="fsel" style="width:100%"><option value="odo"'+(rkm.modo!=="trip"?' selected':'')+'>Odômetro inicial × final</option><option value="trip"'+(rkm.modo==="trip"?' selected':'')+'>Km rodados (Trip)</option></select></div></div>'+
+  '<div id="rko0w" class="two2" style="'+(rkm.modo==="trip"?'display:none':'')+'"><div><label for="rko0">Odômetro inicial</label><input id="rko0" type="number" inputmode="numeric" min="0" value="'+(rkm.o0||"")+'" placeholder="Km do painel"></div><div></div></div>'+
+  '<div style="font-size:12px;color:var(--mut);background:var(--in);border-radius:10px;padding:10px;margin-top:6px;line-height:1.4">💡 Referência: óleo + filtros, pneus, pastilhas e revisões costumam dar entre R$ 0,08 e R$ 0,15 por km em carros populares.</div>'+
+  '<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px;color:var(--tx)"><input type="checkbox" id="rkemb"'+(rkm.emb!==false?' checked':'')+' style="width:22px;height:22px"> Entra na meta do dia (estimativa)</label>'+
+  '<div id="rkferr" style="font-size:12px;color:var(--bad);margin-top:6px;min-height:1em"></div><button type="button" class="pb" data-rk="salvar">Salvar plano</button>'+(rkm.on?'<button type="button" data-rk="cancel" style="width:100%;border:0;background:none;color:var(--mut);font-size:14px;padding:10px">Cancelar</button><button type="button" data-rk="off" style="width:100%;border:0;background:none;color:var(--bad);font-size:13px;padding:4px">Desligar a reserva por km</button>':'')}
+var rkEdit=false,rkTodos=false;
 function rkmHtml(){
-  if(!rkm.on)return '<div style="font-size:12px;color:var(--mut);line-height:1.45">Para quem tem carro próprio: separa um valor por km rodado para óleo, pneus, freios e revisões. O app calcula quanto guardar pelos km lançados.</div><button type="button" class="pb" data-rk="cfg">Criar reserva por km</button>';
-  var m=mk(),fm=m+"-"+p2(diasDoMes(m)),a=m+"-01"<rkm.ini?rkm.ini:m+"-01",km=ktKm(a,fm),alvo=Math.round(km*rkm.v*100)/100,sep=0,st=0,us=0,ult=null;
-  rkm.sep.forEach(function(x){st+=x.v;if(x.d.slice(0,7)===m)sep+=x.v});rkm.uso.forEach(function(x){us+=x.v;if(!ult||x.d>ult.d)ult=x});
-  var sal=st-us,falta=Math.max(0,alvo-sep),t=function(l,v,cl,sub,w2){return '<div'+(w2?' class="w2"':'')+'><small>'+l+'</small><b class="'+(cl||'')+'">'+v+'</b>'+(sub?'<i>'+sub+'</i>':'')+'</div>'},mn=mesTxt(m).replace(/ de \d+$/,"");
-  return '<div style="font-size:12px;color:var(--mut);margin-bottom:8px;line-height:1.4">'+brl(rkm.v)+' por km · conta os km lançados nas receitas</div><div class="rsg">'+t("Rodados em "+mn,String(Math.round(km)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" km")+t("Separar no mês",brl(alvo),"bad",String(Math.round(km))+" km × "+brl(rkm.v))+t("Já separado no mês",brl(sep),"ok")+t("Falta separar",brl(falta))+t("💰 Saldo da reserva (guardado − usado)",brl(sal),sal>=0?"ok":"bad",ult?"Último uso: "+esc(ult.desc||"manutenção")+" "+fmtBR(ult.d).slice(0,5)+" · "+brl(ult.v):"",true)+'</div><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="pb" data-rk="sep" style="margin:0;flex:1">➕ Separar</button><button type="button" class="pb" data-rk="uso" style="margin:0;flex:1;background:var(--in);color:var(--tx)">🔧 Usar na manutenção</button></div>'+(rkm.emb?'<div style="font-size:11px;color:var(--mut);margin-top:8px;line-height:1.4">Entra na meta do dia: média de km por dia × '+brl(rkm.v)+' (≈ '+brl(rkmDiaMeta())+' hoje).</div>':'')+'<button type="button" data-rk="cfg" style="width:100%;border:0;background:none;color:var(--hd);font-size:13px;font-weight:700;padding:10px 0 0">✏️ Editar reserva por km</button>'}
-function rkAbre(md){rks={m:md};var c=md==="cfg";$("rkcfg").style.display=c?"":"none";$("rkmov").style.display=c?"none":"";$("rkdescw").style.display=md==="uso"?"":"none";$("rkerr").textContent="";$("rkdel").style.display=c&&rkm.on?"block":"none";
-  $("rkt").textContent=c?"🔧 Reserva de manutenção por km":md==="sep"?"➕ Separar para a reserva":"🔧 Usar a reserva na manutenção";
-  if(c){$("rkv").value=rkm.v||"";$("rkini").value=rkm.ini||mk()+"-01";$("rkemb").checked=rkm.emb!==false}
-  else{$("rkval").value="";$("rkd").value=hoje();$("rkdesc").value="";var m=mk(),L=servs.filter(function(x){return x.valor>0&&String(x.data).slice(0,7)===m}).slice(-4);$("rkman").innerHTML=L.map(function(x,i){return '<button type="button" class="chip" data-rkm="'+i+'">'+esc(x.peca)+' · '+brl(x.valor)+'</button>'}).join("");rks.L=L;
-    if(md==="sep"){var mm=m,fm=mm+"-"+p2(diasDoMes(mm)),a=mm+"-01"<rkm.ini?rkm.ini:mm+"-01",alvo=Math.round(ktKm(a,fm)*rkm.v*100)/100,sp=0;rkm.sep.forEach(function(x){if(x.d.slice(0,7)===mm)sp+=x.v});if(alvo-sp>0)$("rkval").value=(Math.round((alvo-sp)*100)/100).toFixed(2)}}
-  $("ov24").style.display="flex"}
+  if(!rkm.on||rkEdit)return rkForm();
+  var h=hoje(),f=function(d){return fmtBR(d).slice(0,5)},L=rkCiclos(somaDias(h,rkm.dias*2)),x='<div style="font-size:13px;color:var(--mut);margin-bottom:8px">'+brl(rkm.v)+' por km · a cada '+rkm.dias+' dias · desde '+f(rkm.ini)+'</div>';
+  var cur=L.filter(function(c){return c.a<=h&&c.b>=h})[0];
+  if(rkm.ini>h)x+='<div style="background:var(--in);border-radius:12px;padding:10px 12px;font-size:14px">A reserva começa em '+fmtBR(rkm.ini)+'.</div>';
+  else if(cur&&!rkm.pg[cur.a]){var km=ktKm(cur.a,h),fd=Math.round((dIso(cur.sep)-dIso(h))/86400000);x+='<div style="background:var(--in);border-radius:12px;padding:10px 12px"><div style="font-size:12px;color:var(--mut)">Período atual · '+f(cur.a)+' a '+f(cur.b)+' · separar em '+f(cur.sep)+'</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:2px"><b style="font-size:17px">'+(fd<=1?(fd===1?'Separar amanhã':'Separar hoje'):'Faltam '+fd+' dias')+'</b><b class="bad" style="font-size:17px;white-space:nowrap">≈ '+brl(km*rkm.v)+'</b></div><div style="font-size:12px;color:var(--mut);margin-top:2px">Estimativa pelos km lançados ('+String(Math.round(km)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+' km). No dia '+f(cur.sep)+' você informa '+(rkm.modo==="trip"?'os km do Trip':'o odômetro')+' e o app calcula o valor certo.</div></div>'}
+  var pend=rkPend();
+  x+='<div style="font-size:12px;color:var(--mut);margin:12px 0 2px">📅 Plano da reserva</div>';
+  pend.forEach(function(c){x+='<div class="kv"><span>'+f(c.a)+' a '+f(c.b)+' · <b style="color:var(--bad)">separar'+(c.sep<h?' desde ':' em ')+f(c.sep)+'</b></span><b><button type="button" data-rka="'+c.a+'" style="padding:6px 14px;border:0;border-radius:8px;background:var(--hd);color:#fff;font-weight:700">Separar</button></b></div>'});
+  L.filter(function(c){return c.sep>h}).slice(0,3).forEach(function(c,i){x+='<div class="kv"><span>'+f(c.a)+' a '+f(c.b)+' · separar em '+f(c.sep)+'</span><b style="color:var(--mut);font-weight:600">'+(c.a<=h?'em andamento':i<=1?'próximo':'—')+'</b></div>'});
+  var SP=L.filter(function(c){return rkm.pg[c.a]}).reverse(),bks={};
+  if(SP.length)x+='<div style="font-size:12px;color:var(--mut);margin:12px 0 2px">✅ Separado em cada período</div>';
+  SP.forEach(function(c,i){var p=rkm.pg[c.a],bk=p.bk||"Sem banco informado";bks[bk]=(bks[bk]||0)+p.v;if(i>=6&&!rkTodos)return;x+='<div class="kv" data-rka="'+c.a+'" style="cursor:pointer"><span>'+f(c.a)+' a '+f(c.b)+' · '+String(p.km).replace(".",",")+' km × '+brl(p.vk)+(p.bk?'<br><small style="color:var(--mut)">🏦 '+esc(p.bk)+' · separado em '+f(p.d)+'</small>':'<br><small style="color:var(--mut)">separado em '+f(p.d)+'</small>')+'</span><b class="ok">'+brl(p.v)+'</b></div>'});
+  if(SP.length>6&&!rkTodos)x+='<button type="button" data-rk="todos" style="width:100%;border:0;background:none;color:var(--hd);font-size:13px;font-weight:700;padding:8px">Ver todos os '+SP.length+' períodos</button>';
+  var bkl=Object.keys(bks);
+  x+='<div class="rsg" style="margin-top:10px"><div class="w2"><small>💰 Total guardado na reserva</small><b class="ok">'+brl(rkTotal())+'</b><i>'+(bkl.length>1||(bkl.length===1&&bkl[0]!=="Sem banco informado")?bkl.map(function(k){return esc(k)+' '+brl(bks[k])}).join(' · ')+'<br>':'')+'É só controle: não sai do saldo da carteira.</i></div></div>';
+  return x+'<button type="button" data-rk="edit" style="width:100%;border:0;background:none;color:var(--hd);font-size:13px;font-weight:700;padding:10px 0 0">✏️ Editar plano</button>'}
+function rkAbre(a){var c=rkCiclos(somaDias(hoje(),400)).filter(function(q){return q.a===a})[0];if(!c)return;var p=rkm.pg[a];
+  rks={a:a,c:c,m:p?p.m:rkm.modo};$("rkt").textContent="🔧 Separar reserva · "+fmtBR(c.a).slice(0,5)+" a "+fmtBR(c.b).slice(0,5);
+  $("rko1").value=p?(p.o1||""):(rkO1(c)||"");$("rko2").value=p?(p.o2||""):"";$("rkkt").value=p&&p.m==="trip"?p.km:"";
+  $("rkref").textContent="Pelos lançamentos: "+String(ktKm(c.a,c.b)).replace(".",",")+" km.";$("rkerr").textContent="";
+  var bl={};Object.keys(rkm.pg).forEach(function(k){if(rkm.pg[k].bk)bl[rkm.pg[k].bk]=1});$("rkbkl").innerHTML=Object.keys(bl).map(function(b){return '<option value="'+esc(b)+'">'}).join("");$("rkbk").value=p?(p.bk||""):(rkm.bk||"");$("rkun").style.display=p?"block":"none";
+  rkUI();rkCalc();$("ov24").style.display="flex"}
+function rkUI(){Array.prototype.forEach.call(document.querySelectorAll("#rkmc [data-rkm2]"),function(b){b.className="chip"+(b.getAttribute("data-rkm2")===rks.m?" on":"")});$("rkodo").style.display=rks.m==="odo"?"":"none";$("rktrip").style.display=rks.m==="trip"?"":"none"}
+function rkKm(){if(rks.m==="trip")return parseFloat($("rkkt").value)||0;var a=parseFloat($("rko1").value),b=parseFloat($("rko2").value);return b>a?Math.round((b-a)*10)/10:0}
+function rkCalc(){var km=rkKm(),v=Math.round(km*rkm.v*100)/100;$("rktot").textContent=brl(v);if(rks.m==="odo"&&km>0)$("rkref").textContent=String(km).replace(".",",")+" km rodados no período (pelos lançamentos: "+String(ktKm(rks.c.a,rks.c.b)).replace(".",",")+" km)."}
 var alCauM="",acs=null;
 function alCauUI(){Array.prototype.forEach.call(document.querySelectorAll("#alcaum [data-cm2]"),function(b){b.className="chip"+(b.getAttribute("data-cm2")===alCauM?" on":"")});
   $("alcaui").textContent=alCauM==="b"?"Fica provisionada (bloqueada) no cartão e não sai do saldo. Só vira gasto se a locadora cobrar. Comum na Foco, Movida e Localiza.":alCauM==="p"?"Sai do saldo na data em que foi paga (cartão, dinheiro ou Pix). Quando a locadora devolver, registre e o valor volta para a carteira.":"";
@@ -4407,15 +4436,21 @@ $("ktdd").onchange=function(){kts.dd=this.value};
 ["ktkt","kto1","kto2"].forEach(function(i){$(i).oninput=ktKmCalc});
 ["ktkm","ktvk"].forEach(function(i){$(i).oninput=function(){$("kttot").textContent=brl(ktTot())}});
 $("ktx").onclick=function(){$("ov23").style.display="none"};
-$("rkmtx").onclick=function(ev){var b=ev.target.closest("[data-rk]");if(b)rkAbre(b.getAttribute("data-rk"))};
-$("rkman").onclick=function(ev){var b=ev.target.closest("[data-rkm]");if(!b)return;var x=rks.L[+b.getAttribute("data-rkm")];if(x){$("rkval").value=x.valor;$("rkd").value=x.data;$("rkdesc").value=x.peca}};
+$("rkmtx").onclick=function(ev){var b=ev.target.closest("[data-rk],[data-rka]");if(!b)return;var ka=b.getAttribute("data-rka");if(ka){rkAbre(ka);return}var a=b.getAttribute("data-rk");
+  if(a==="edit"){rkEdit=true;render();return}
+  if(a==="todos"){rkTodos=true;render();return}
+  if(a==="cancel"){rkEdit=false;render();return}
+  if(a==="off"){rkm.on=0;rkEdit=false;saveCats();render();toast("Reserva por km desligada. O histórico fica guardado.");return}
+  if(a==="salvar"){var v=parseFloat($("rkv").value),ini=$("rkini").value,md=$("rkmd").value;if(!ini){$("rkferr").textContent="Informe a data de começo.";return}if(!(v>0)){$("rkferr").textContent="Informe o valor por km.";return}
+    rkm.on=1;rkm.ini=ini;rkm.dias=+$("rkdias").value||10;rkm.v=Math.round(v*1000)/1000;rkm.modo=md;rkm.o0=parseFloat($("rko0").value)||0;rkm.emb=$("rkemb").checked;rkEdit=false;saveCats();render();toast("🔧 Plano da reserva salvo")}};
+$("rkmtx").addEventListener("change",function(ev){if(ev.target&&ev.target.id==="rkmd"){$("rko0w").style.display=ev.target.value==="trip"?"none":""}});
+$("rkmc").onclick=function(ev){var b=ev.target.closest("[data-rkm2]");if(!b)return;rks.m=b.getAttribute("data-rkm2");rkUI();rkCalc()};
+["rko1","rko2","rkkt"].forEach(function(i){$(i).oninput=rkCalc});
 $("rkx").onclick=function(){$("ov24").style.display="none"};
-$("rkdel").onclick=function(){rkm.on=0;saveCats();$("ov24").style.display="none";render();try{renderGC()}catch(x){}toast("Reserva por km desligada. O histórico fica guardado.")};
-$("rkok").onclick=function(){
-  if(rks.m==="cfg"){var v=parseFloat($("rkv").value);if(!(v>0)){$("rkerr").textContent="Informe o valor por km.";return}rkm.on=1;rkm.v=Math.round(v*1000)/1000;rkm.ini=$("rkini").value||mk()+"-01";rkm.emb=$("rkemb").checked}
-  else{var val=parseFloat($("rkval").value),d=$("rkd").value;if(!(val>0)){$("rkerr").textContent="Informe o valor.";return}if(!d||d>hoje()){$("rkerr").textContent="Informe uma data até hoje.";return}
-    var it={id:Date.now(),d:d,v:Math.round(val*100)/100};if(rks.m==="uso"){it.desc=$("rkdesc").value.trim().slice(0,40)||"Manutenção";rkm.uso.push(it)}else rkm.sep.push(it)}
-  saveCats();$("ov24").style.display="none";render();try{renderGC()}catch(x){}toast(rks.m==="cfg"?"🔧 Reserva por km salva":rks.m==="sep"?"💰 Valor separado":"🔧 Uso registrado")};
+$("rkun").onclick=function(){delete rkm.pg[rks.a];saveCats();$("ov24").style.display="none";render();toast("Separação desfeita")};
+$("rkok").onclick=function(){var km=rkKm();if(!(km>0)){$("rkerr").textContent=rks.m==="trip"?"Informe os km rodados.":"Informe o odômetro final (maior que o inicial).";return}
+  var v=Math.round(km*rkm.v*100)/100;var bk=$("rkbk").value.trim().slice(0,30);rkm.pg[rks.a]={d:rkm.pg[rks.a]?rkm.pg[rks.a].d:hoje(),km:km,vk:rkm.v,v:v,o1:parseFloat($("rko1").value)||0,o2:parseFloat($("rko2").value)||0,m:rks.m,bk:bk};rkm.modo=rks.m;if(bk)rkm.bk=bk;
+  saveCats();$("ov24").style.display="none";render();toast("💰 Separado: "+brl(v))};
 $("ktun").onclick=function(){delete altk.pg[kts.a];saveCats();$("ov23").style.display="none";render();toast("Pagamento da taxa desfeito")};
 $("ktok").onclick=function(){var km=parseFloat($("ktkm").value)||0,vk=parseFloat($("ktvk").value)||0,v=Math.round(km*vk*100)/100;
   if(!(km>0)){$("kterr").textContent="Informe os km cobrados.";return}if(!(vk>0)){$("kterr").textContent="Informe o valor por km.";return}

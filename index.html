@@ -669,7 +669,7 @@ try{new MutationObserver(function(){
   <div class="st" data-ajm="bk"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 15/12/2026 · v116</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 17/12/2026 · v117</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" data-ajm="sob" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -1751,6 +1751,7 @@ function defaultContas(){return [
   {id:"f3",nome:"Financiamento do imóvel",tipo:"F",icone:"🏦"},{id:"f4",nome:"IPTU",tipo:"F",icone:"📄"},
   {id:"f6",nome:"Condomínio",tipo:"F",icone:"🏢"},
   {id:"v1",nome:"Telefone celular",tipo:"V",icone:"📱"},{id:"v2",nome:"Conta de água",tipo:"V",icone:"🚿"},{id:"v3",nome:"Conta de luz",tipo:"V",icone:"💡"}]}
+function contaVazia(c){return !c||(!(c.vals||[]).length&&!Object.keys(c.mv||{}).length&&!Object.keys(c.pg||{}).length)}
 function contaLimpa(c){
   var o={id:String(c.id).slice(0,40),nome:String(c.nome).slice(0,30),tipo:c.tipo==="V"?"V":"F",icone:cleanIc(c.icone),dia:(+c.dia>=1&&+c.dia<=31)?Math.round(+c.dia):0,vals:[],mv:{},pg:{}};
   (c.vals||[]).forEach(function(x){if(x&&/^\d{4}-\d{2}$/.test(x.de)&&+x.v>=0)o.vals.push({de:x.de,v:+x.v})});
@@ -3659,7 +3660,8 @@ function restauraTexto(rtxt){
         if(l.catPrev&&typeof l.catPrev==="object")Object.keys(l.catPrev).forEach(function(k){if(+l.catPrev[k]>0&&catPrev[k]==null)catPrev[k]=+l.catPrev[k]});
         (l.turnos||[]).forEach(function(x){if(x&&x.id&&x.ini&&x.mt>0&&!turnos.some(function(y){return y.id===x.id}))turnos=turnos.concat([{id:+x.id,ini:+x.ini,fim:+x.fim||0,mt:+x.mt,mp:+x.mp||0}])});
         (l.venc||[]).forEach(function(v){if(v&&v.id&&v.nome&&!venc.some(function(y){return y.id===v.id})){var o={id:v.id,nome:String(v.nome).slice(0,30)};if(v.data&&!(+v.per>=1))o.data=String(v.data).slice(0,10);if(+v.vt>0&&(+v.per>=1||+v.vd>=1)){o.vt=+v.vt;if(+v.per>=1)o.per=Math.min(36,Math.round(+v.per));else o.vd=Math.round(+v.vd);if(v.emb===false)o.emb=false;o.ini=/^\d{4}-\d{2}-\d{2}$/.test(v.ini)?v.ini:hoje();o.sep={};Object.keys(v.sep||{}).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k))o.sep[k]=1})}o.cat=v.cat==="R"?"R":v.cat==="M"?"M":"A";if(+v.dd>=1&&+v.dd<=31)o.dd=Math.round(+v.dd);if(o.cat==="M"){if(+v.vt>0)o.vt=+v.vt;if(+v.dv>=1&&+v.dv<=31)o.dv=Math.round(+v.dv);if(v.emb===false)o.emb=false;o.ini=/^\d{4}-\d{2}-\d{2}$/.test(v.ini)?v.ini:hoje();o.pg={};o.pgd={};Object.keys(v.pg||{}).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k)&&v.pg[k])o.pg[k]=1});Object.keys(v.pgd||{}).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(v.pgd[k]))o.pgd[k]=v.pgd[k]});o.pgw={};Object.keys(v.pgw||{}).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k)&&typeof v.pgw[k]==="string")o.pgw[k]=v.pgw[k].slice(0,12)});if(v.cob&&v.cob.on)o.cob=cobLimpa(v.cob)}if(v.sv&&typeof v.sv==="object"){o.sv={};Object.keys(v.sv).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k)&&+v.sv[k]>=0)o.sv[k]=+v.sv[k]})}venc=venc.concat([o])}});
-        (l.contas||[]).forEach(function(c){if(c&&c.id&&c.nome&&!contas.some(function(y){return String(y.id)===String(c.id)}))contas=contas.concat([contaLimpa(c)])});
+        /* v117 · conta que já existe vazia no celular (ex.: as contas padrão de uma instalação nova) é trocada pela do backup; conta com dados nunca é substituída */
+        (l.contas||[]).forEach(function(c){if(!(c&&c.id&&c.nome))return;var i=-1;contas.forEach(function(y,k){if(String(y.id)===String(c.id))i=k});if(i<0){contas=contas.concat([contaLimpa(c)]);return}var nv=contaLimpa(c);if(contaVazia(contas[i])&&!contaVazia(nv)){contas=contas.slice();contas[i]=nv}});
         (l.fixos||[]).forEach(function(v){if(v&&v.nome&&+v.valor>0&&!contas.some(function(y){return y.tipo==="F"&&y.nome.toLowerCase()===String(v.nome).toLowerCase()}))contas=contas.concat([contaLimpa({id:"m"+v.id,nome:v.nome,tipo:"F",icone:"💶",vals:[{de:"2000-01",v:+v.valor}]})])});
         if(l.meta&&!meta.dia&&!meta.mes)meta={dia:+l.meta.dia||0,mes:+l.meta.mes||0,dias:+l.meta.dias||0,impdiv:l.meta.impdiv==="trab"?"trab":undefined,ini:/^\d{4}-\d{2}-\d{2}$/.test(l.meta.ini)?l.meta.ini:undefined,diasAt:+l.meta.diasAt>0?Math.round(+l.meta.diasAt):undefined,prop:l.meta.prop?1:undefined,semR:+l.meta.semR>0?Math.round(+l.meta.semR):undefined,semV:+l.meta.semV>0?Math.round(+l.meta.semV):undefined,semRit:l.meta.semRit?1:undefined};
         saveCats();cacheServ();fillMeta();

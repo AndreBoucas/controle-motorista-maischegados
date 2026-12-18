@@ -669,7 +669,7 @@ try{new MutationObserver(function(){
   <div class="st" data-ajm="bk"><h3>Zerar dados</h3>
     <div style="font-size:13px;color:var(--mut);line-height:1.5">Apaga todos os lançamentos, manutenções (com fotos), metas, categorias e lembretes, deixando o app vazio. Baixe um backup antes.</div>
     <button class="dg" id="zbtn">🗑️ Zerar todos os dados</button></div>
-  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 17/12/2026 · v117</div><div id="libinfo" role="button" tabindex="0"></div>
+  <div style="text-align:center;font-size:11px;color:var(--mut);margin:0 0 12px" id="vers">Versão independente · 17/12/2026 · v118</div><div id="libinfo" role="button" tabindex="0"></div>
   <div class="st" data-ajm="sob" style="text-align:center"><h3>Apoie o aplicativo 💚</h3>
     <div style="font-size:14px;line-height:1.5">Se gostou do aplicativo e quiser doar qualquer valor, o PIX do idealizador é:</div>
     <div id="pixk" style="font-size:22px;font-weight:800;margin:12px 0 2px;user-select:all;-webkit-user-select:all">71988431359</div>
@@ -1065,6 +1065,7 @@ try{new MutationObserver(function(){
   <button id="rkun" style="display:none;width:100%;margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--in);color:var(--tx);font-size:15px;font-weight:700">↩️ Desfazer</button>
   <button id="rkx" style="width:100%;margin-top:6px;padding:10px;border:0;background:none;color:var(--mut);font-size:15px">Agora não</button>
 </div></div>
+<div id="ov28" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:13;align-items:flex-end;justify-content:center"><div style="background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))"><b style="font-size:17px">☁️ O Drive já tem um backup</b><div id="gdcxt" style="font-size:14px;margin-top:8px;line-height:1.45"></div><button class="pb" id="gdcxj" type="button">🔗 Juntar os dois (recomendado)</button><div style="font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4">Traz o que falta do Drive e mantém tudo o que está neste celular. Depois o backup do Drive fica com os dois.</div><button id="gdcxs" type="button" style="width:100%;margin-top:12px;padding:11px;border:1px solid var(--bad);border-radius:12px;background:none;color:var(--bad);font-size:14px;font-weight:700">📱 Substituir o Drive por este celular</button><button id="gdcxd" type="button" style="width:100%;margin-top:6px;padding:10px;border:0;background:none;color:var(--mut);font-size:15px;font-weight:700">Decidir depois</button></div></div>
 <div id="ov27" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:12;align-items:flex-end;justify-content:center"><div style="background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))"><b style="font-size:17px">💰 Ajustar saldo em conta</b><div id="scch" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"></div><label id="scq" style="display:block;margin-top:10px;font-size:13px"></label><input id="scv" type="number" inputmode="decimal" step="0.01" placeholder="0,00"><div id="scinf" style="font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4"></div><button class="pb" id="scok" type="button">Salvar ajuste</button><button id="scdel" type="button" style="width:100%;margin-top:6px;padding:10px;border:0;background:none;color:var(--bad);font-size:14px;font-weight:700">Desfazer ajuste</button><button id="scx27" type="button" style="width:100%;margin-top:4px;padding:10px;border:0;background:none;color:var(--mut);font-size:15px;font-weight:700">Fechar</button></div></div>
 <div id="ov26" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:12;align-items:flex-end;justify-content:center"><div style="background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))"><b style="font-size:17px">🏠 Tela do Início</b><div style="font-size:12px;color:var(--mut);margin-top:4px;line-height:1.4">Escolha o que aparece no quadro do topo. Os cálculos não mudam.</div><div id="tinil"><button class="mopt" data-scon="1" type="button"><b>⬜ Mostrar saldo em conta</b><small>Cartão à parte que soma como um banco. Toque em Ajustar para informar quanto você tem de verdade.</small></button><button class="mopt" data-tini="s"><b>Simples (padrão)</b><small>Só o número principal do topo, com o mês passado embaixo para comparar.</small></button>
     <button class="mopt" data-tini="d"><b>Detalhada</b><small>O número principal com os cartões de cada carteira (Corridas e Pessoal), o ritmo da meta e as contas pagas.</small></button></div><button id="tinix2" style="width:100%;margin-top:10px;padding:12px;border:0;background:none;color:var(--mut);font-size:15px;font-weight:700">Fechar</button></div></div>
@@ -3662,6 +3663,17 @@ function restauraTexto(rtxt){
         (l.venc||[]).forEach(function(v){if(v&&v.id&&v.nome&&!venc.some(function(y){return y.id===v.id})){var o={id:v.id,nome:String(v.nome).slice(0,30)};if(v.data&&!(+v.per>=1))o.data=String(v.data).slice(0,10);if(+v.vt>0&&(+v.per>=1||+v.vd>=1)){o.vt=+v.vt;if(+v.per>=1)o.per=Math.min(36,Math.round(+v.per));else o.vd=Math.round(+v.vd);if(v.emb===false)o.emb=false;o.ini=/^\d{4}-\d{2}-\d{2}$/.test(v.ini)?v.ini:hoje();o.sep={};Object.keys(v.sep||{}).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k))o.sep[k]=1})}o.cat=v.cat==="R"?"R":v.cat==="M"?"M":"A";if(+v.dd>=1&&+v.dd<=31)o.dd=Math.round(+v.dd);if(o.cat==="M"){if(+v.vt>0)o.vt=+v.vt;if(+v.dv>=1&&+v.dv<=31)o.dv=Math.round(+v.dv);if(v.emb===false)o.emb=false;o.ini=/^\d{4}-\d{2}-\d{2}$/.test(v.ini)?v.ini:hoje();o.pg={};o.pgd={};Object.keys(v.pg||{}).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k)&&v.pg[k])o.pg[k]=1});Object.keys(v.pgd||{}).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(v.pgd[k]))o.pgd[k]=v.pgd[k]});o.pgw={};Object.keys(v.pgw||{}).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k)&&typeof v.pgw[k]==="string")o.pgw[k]=v.pgw[k].slice(0,12)});if(v.cob&&v.cob.on)o.cob=cobLimpa(v.cob)}if(v.sv&&typeof v.sv==="object"){o.sv={};Object.keys(v.sv).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k)&&+v.sv[k]>=0)o.sv[k]=+v.sv[k]})}venc=venc.concat([o])}});
         /* v117 · conta que já existe vazia no celular (ex.: as contas padrão de uma instalação nova) é trocada pela do backup; conta com dados nunca é substituída */
         (l.contas||[]).forEach(function(c){if(!(c&&c.id&&c.nome))return;var i=-1;contas.forEach(function(y,k){if(String(y.id)===String(c.id))i=k});if(i<0){contas=contas.concat([contaLimpa(c)]);return}var nv=contaLimpa(c);if(contaVazia(contas[i])&&!contaVazia(nv)){contas=contas.slice();contas[i]=nv}});
+        /* v118 · juntar também os pagamentos marcados no outro aparelho (contas, mensais, aluguel, caixas e taxa por km já existentes aqui); nada deste celular é apagado ou trocado */
+        try{
+          var M=/^\d{4}-\d{2}$/,Dd=/^\d{4}-\d{2}-\d{2}$/;
+          var pgJ=function(loc,src,re,campos){if(!loc||!src||!src.pg||Array.isArray(src.pg))return;Object.keys(src.pg).forEach(function(k){if(!re.test(k)||!src.pg[k]||(loc.pg&&loc.pg[k]))return;loc.pg=Object.assign({},loc.pg||{});loc.pg[k]=src.pg[k];
+            campos.forEach(function(F){var v=src[F]&&src[F][k];if(v==null||(loc[F]&&loc[F][k]!=null))return;if(F==="pgd"&&!Dd.test(v))return;if(F==="pgw"&&typeof v!=="string")return;if(F==="mv"&&!(+v>=0))return;loc[F]=Object.assign({},loc[F]||{});loc[F][k]=F==="pgw"?v.slice(0,12):F==="mv"?+v:v})})};
+          (l.contas||[]).forEach(function(c){if(!c||!c.id)return;var x=contas.filter(function(y){return String(y.id)===String(c.id)})[0];if(x)pgJ(x,Object.assign(contaLimpa(c),{pgd:c.pgd,pgw:c.pgw}),M,["pgd","pgw","mv"])});
+          (l.venc||[]).forEach(function(v){if(!v||!v.id||v.cat!=="M")return;var x=venc.filter(function(y){return y.id===v.id})[0];if(x&&x.cat==="M"){var src={pg:{}};Object.keys(v.pg||{}).forEach(function(k){if(v.pg[k])src.pg[k]=1});src.pgd=v.pgd||{};src.pgw=v.pgw||{};pgJ(x,src,M,["pgd","pgw"])}});
+          if(l.alug&&l.alug.on&&alug.on)pgJ(alug,alLimpa(l.alug),Dd,[]);
+          cxLimpa(l.caixas).forEach(function(c){var x=caixas.filter(function(y){return y.id===c.id})[0];if(x)pgJ(x,c,Dd,[])});
+          if(l.altk&&altk.on){var kt=ktLimpa(l.altk);if(kt&&kt.pg&&!Array.isArray(kt.pg))Object.keys(kt.pg).forEach(function(k){if(kt.pg[k]&&!(altk.pg&&altk.pg[k])){altk.pg=Object.assign({},altk.pg||{});altk.pg[k]=kt.pg[k]}})}
+        }catch(x){}
         (l.fixos||[]).forEach(function(v){if(v&&v.nome&&+v.valor>0&&!contas.some(function(y){return y.tipo==="F"&&y.nome.toLowerCase()===String(v.nome).toLowerCase()}))contas=contas.concat([contaLimpa({id:"m"+v.id,nome:v.nome,tipo:"F",icone:"💶",vals:[{de:"2000-01",v:+v.valor}]})])});
         if(l.meta&&!meta.dia&&!meta.mes)meta={dia:+l.meta.dia||0,mes:+l.meta.mes||0,dias:+l.meta.dias||0,impdiv:l.meta.impdiv==="trab"?"trab":undefined,ini:/^\d{4}-\d{2}-\d{2}$/.test(l.meta.ini)?l.meta.ini:undefined,diasAt:+l.meta.diasAt>0?Math.round(+l.meta.diasAt):undefined,prop:l.meta.prop?1:undefined,semR:+l.meta.semR>0?Math.round(+l.meta.semR):undefined,semV:+l.meta.semV>0?Math.round(+l.meta.semV):undefined,semRit:l.meta.semRit?1:undefined};
         saveCats();cacheServ();fillMeta();
@@ -3819,11 +3831,62 @@ async function gdRestaura(auto){
     var b=await gdBaixa();gdMsg="";
     if(!b){gdUI();if(!auto)toast("Nenhum backup deste app foi encontrado no seu Google Drive.");return false}
     b.txt=await gdJuntaFotos(b.txt);gdMsg="";
-    var ok=restauraTexto(b.txt);
-    if(ok){gdSet({h:gdHash(backupJSON())});toast("☁️ Backup do Google Drive restaurado ("+new Date(b.quando).toLocaleDateString("pt-BR")+")")}
+    var tinha=!gdVazio(),ok=restauraTexto(b.txt);
+    if(ok&&tinha){gdSet({rest:0});agendaDrive()}
+    if(ok&&!tinha){gdSet({h:gdHash(backupJSON())})}
+    if(ok){toast("☁️ Backup do Google Drive restaurado ("+new Date(b.quando).toLocaleDateString("pt-BR")+")")}
     gdUI();return ok;
   }catch(e){gdMsg="";gdUI();toast("⚠️ "+gdErro(e));return false}
 }
+/* v118 · pendência 10: ao conectar num celular que já tem dados, compara com o backup do Drive antes de enviar */
+function gdNovidades(txt,quando){
+  var o;try{o=JSON.parse(txt)}catch(e){return null}
+  function ids(a){var m={};(a||[]).forEach(function(x){if(x&&x.id!=null)m[String(x.id)]=1});return m}
+  function falta(dr,lc){var m=ids(lc),n=0;(dr||[]).forEach(function(x){if(x&&x.id!=null&&!m[String(x.id)])n++});return n}
+  function pgs(dr,lc){var m={},n=0;(lc||[]).forEach(function(x){if(x&&x.id!=null)m[String(x.id)]=x});
+    (dr||[]).forEach(function(x){if(!x||x.id==null||!x.pg||Array.isArray(x.pg))return;var l=m[String(x.id)];if(!l)return;Object.keys(x.pg).forEach(function(k){if(x.pg[k]&&!(l.pg&&l.pg[k]))n++})});return n}
+  var r={lanc:falta(o.dados,dados)+falta(o.servs,servs)+falta(o.transf,transf),pag:0,nov:false,quando:quando};
+  r.pag=pgs(o.contas,contas)+pgs(o.venc,venc)+pgs(o.caixas,caixas)+falta(o.contas,contas)+falta(o.venc,venc)+falta(o.caixas,caixas);
+  try{if(o.alug&&o.alug.pg&&!Array.isArray(o.alug.pg))Object.keys(o.alug.pg).forEach(function(k){if(o.alug.pg[k]&&!(alug.pg&&alug.pg[k]))r.pag++})}catch(e){}
+  var c=gdCfg(),t=Date.parse(quando)||0;r.nov=!!(c.last&&t>c.last+60000);
+  return r;
+}
+var gdCx=null,gdCxArm=false;
+async function gdConecta(){
+  try{
+    gdMsg="⏳ Conferindo o backup que está no Google Drive…";gdUI();
+    var b=await gdBaixa();gdMsg="";
+    if(!b){gdUI();return gdEnvia(true)}
+    var r=gdNovidades(b.txt,b.quando);
+    if(!r){gdUI();return gdEnvia(true)}
+    if(!r.lanc&&!r.pag&&!r.nov){gdUI();return gdEnvia(true)}
+    gdSet({rest:2});clearTimeout(gdT);gdCx=b;gdUI();gdCxAbre(r);
+  }catch(e){gdMsg="";gdUI();toast("⚠️ "+gdErro(e))}
+}
+function gdCxAbre(r){
+  var l=[];
+  if(r.lanc)l.push(r.lanc+(r.lanc===1?" lançamento que não está":" lançamentos que não estão")+" neste celular");
+  if(r.pag)l.push(r.pag+(r.pag===1?" pagamento marcado que não está":" pagamentos marcados que não estão")+" aqui");
+  var tx="O backup que está no Drive foi salvo "+gdQuando(Date.parse(r.quando))+".";
+  if(l.length)tx+=" Ele tem "+l.join(" e ")+".";
+  else tx+=" Ele foi salvo depois do último envio deste celular, provavelmente por outro aparelho.";
+  $("gdcxt").textContent=tx;gdCxArm=false;$("gdcxs").textContent="📱 Substituir o Drive por este celular";
+  $("ov28").style.display="flex";
+}
+$("gdcxj").onclick=async function(){
+  $("ov28").style.display="none";var b=gdCx;gdCx=null;if(!b)return;
+  try{
+    gdMsg="⏳ Juntando os dois backups…";gdUI();
+    var t=await gdJuntaFotos(b.txt);gdMsg="";
+    if(restauraTexto(t)){gdSet({rest:0});toast("🔗 Backups juntados: nada foi apagado");await gdEnvia(true)}
+    else{gdSet({rest:2});gdUI()}
+  }catch(e){gdMsg="";gdSet({rest:2});gdUI();toast("⚠️ "+gdErro(e))}
+};
+$("gdcxs").onclick=function(){
+  if(!gdCxArm){gdCxArm=true;$("gdcxs").textContent="Toque de novo: o que só está no Drive se perde";return}
+  $("ov28").style.display="none";gdCx=null;gdSet({rest:0});gdEnvia(true);
+};
+$("gdcxd").onclick=function(){$("ov28").style.display="none";gdCx=null;gdUI();toast("⏸️ Envio automático pausado até você decidir")};
 function gdQuando(t){if(!t)return "";var d=new Date(t),h=new Date();return (d.toDateString()===h.toDateString()?"hoje":d.toLocaleDateString("pt-BR"))+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}
 function gdUI(){
   var bx=$("gdbox");if(!bx)return;
@@ -3838,6 +3901,7 @@ function gdUI(){
   var l=["✅ Conectado"+(c.email?": "+c.email:"")];
   l.push(c.last?"Último envio: "+gdQuando(c.last)+".":"Nenhum envio ainda.");
   if(gdMsg)l.push(gdMsg);
+  else if(c.rest===2)l.push("⏸️ Envio automático pausado: o Drive tem um backup diferente deste celular. Toque em Restaurar do Drive para juntar os dois (nada é apagado). Se preferir ficar só com este celular, toque em Enviar agora para substituir o backup do Drive.");
   else if(c.rest)l.push("⏸️ Envio automático pausado: os dados deste celular foram apagados, e o backup no Drive continua guardado. Toque em Restaurar do Drive para trazer tudo de volta. Se quiser começar do zero, toque em Enviar agora para substituir o backup do Drive.");
   else if(c.err)l.push("⚠️ "+c.err);
   else if(pend)l.push(gdTokOk()?"Alterações novas: o envio sai sozinho em instantes.":"Há alterações que ainda não foram para o Drive. Toque em Enviar agora.");
@@ -3856,7 +3920,7 @@ $("gdon").onclick=function(){
     if(err){toast("⚠️ "+gdErro(err));return}
     try{var a=await (await gdApi("https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)")).json();gdSet({on:1,email:(a.user&&a.user.emailAddress)||"",err:""})}catch(e){gdSet({on:1,err:""})}
     toast("☁️ Google Drive conectado");gdUI();
-    if(gdVazio()){await gdRestaura(true)}else gdEnvia(true);
+    if(gdVazio()){await gdRestaura(true)}else await gdConecta();
   });
 };
 $("gdenv").onclick=function(){if(gdTokOk())gdEnvia(true);else gdLogin(function(err){if(err){toast("⚠️ "+gdErro(err));return}gdEnvia(true)})};
